@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | TechbyHIT - Digital Marketing Agency</title>
+    <meta name="description" content="Learn about TechbyHIT Digital Marketing Agency - Our mission, team, values, and approach to delivering exceptional results.">
+    
+    <!-- Same head content as index.html -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/x-icon" href="IMG_6817.PNG">
+    <style>
+        /* About specific styles */
+        .about-hero {
+            background: linear-gradient(135deg, #0F1B37 0%, #1A2B4D 100%);
+            color: white;
+            padding: 8rem 0 4rem;
+            text-align: center;
+        }
+        
+        .story-section {
+            padding: 4rem 0;
+        }
+        
+        .story-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .story-text h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .milestones {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .milestone-item {
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        .milestone-year {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            line-height: 1;
+        }
+        
+        .milestone-text {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+        
+        .values-section {
+            background-color: var(--light-color);
+            padding: 4rem 0;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .value-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-medium);
+        }
+        
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(0, 174, 239, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--secondary-color);
+            font-size: 1.8rem;
+        }
+        
+        .team-section {
+            padding: 4rem 0;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .team-card {
+            background-color: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-medium);
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .team-image {
+            height: 300px;
+            background-color: var(--primary-color);
+            position: relative;
+        }
+        
+        .team-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(15, 27, 55, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity var(--transition-medium);
+        }
+        
+        .team-card:hover .team-overlay {
+            opacity: 1;
+        }
+        
+        .team-social {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .team-social a {
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all var(--transition-fast);
+        }
+        
+        .team-social a:hover {
+            background-color: var(--secondary-color);
+            transform: scale(1.1);
+        }
+        
+        .team-content {
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .team-name {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 0.25rem;
+        }
+        
+        .team-role {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .team-experience {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+        
+        .team-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+        
+        .skill-tag {
+            background-color: var(--light-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            color: var(--text-color);
+        }
+        
+        .approach-section {
+            background-color: var(--light-color);
+            padding: 4rem 0;
+        }
+        
+        .approach-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .approach-step {
+            background-color: white;
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .clients-section {
+            padding: 4rem 0;
+        }
+        
+        .client-logos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            align-items: center;
+        }
+        
+        .client-logo-item {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            background-color: white;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        @media (max-width: 768px) {
+            .story-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .milestones {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="https://wa.me/917719606181?text=Hi%20TechbyHIT%20Team,%20I%20want%20to%20discuss%20a%20project" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+     <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <!-- Logo -->
+                   <a href="index.html" class="logo">
+    <span class="logo-image-wrapper">
+        <img src="IMG_6817.PNG" alt="TechbyHIT Logo" class="logo-img">
+    </span>
+    <span class="logo-text-container">
+        <span class="logo-text">Techby<span class="logo-highlight">HIT</span></span>
+        <span class="logo-tagline">High Impact Team(Digital Marketing)</span>
+    </span>
+</a>
+           
+
+                <!-- Desktop Navigation -->
+                <ul class="nav-menu">
+                    <li class="nav-item active"><a href="index.html">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="services.html" class="dropdown-toggle">Services <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu mega-menu">
+                            <div class="mega-menu-content">
+                                <!-- Core Services -->
+                                <div class="mega-column">
+                                    <h4>Core Services</h4>
+                                    <a href="services.html#seo">SEO Services</a>
+                                    <a href="services.html#smm">Social Media Marketing</a>
+                                    <a href="services.html#ppc">PPC Advertising</a>
+                                    <a href="services.html#content">Content Marketing</a>
+                                    <a href="services.html#email">Email Marketing</a>
+                                    <a href="services.html#web">Web Development</a>
+                                </div>
+                                <!-- Advanced Services -->
+                                <div class="mega-column">
+                                    <h4>Advanced Services</h4>
+                                    <a href="services.html#branding">Branding & Creative</a>
+                                    <a href="services.html#automation">Marketing Automation</a>
+                                    <a href="services.html#video">Video Marketing</a>
+                                    <a href="services.html#influencer">Influencer Marketing</a>
+                                    <a href="services.html#orm">Online Reputation Management</a>
+                                    <a href="services.html#affiliate">Affiliate Marketing</a>
+                                </div>
+                                <!-- Analytics Services -->
+                                <div class="mega-column">
+                                    <h4>Analytics & Data</h4>
+                                    <a href="services.html#analytics">Marketing Analytics</a>
+                                    <a href="services.html#leads">Lead Generation</a>
+                                    <a href="services.html#consulting">Strategy Consulting</a>
+                                    <a href="services.html#cro">Conversion Rate Optimization</a>
+                                    <a href="services.html#ecommerce">E-commerce Marketing</a>
+                                    <a href="services.html#local">Local SEO</a>
+                                </div>
+                                <!-- Service Packages -->
+                                <div class="mega-column highlight">
+                                    <h4>Service Packages</h4>
+                                    <a href="services.html#starter">Starter Package</a>
+                                    <a href="services.html#growth">Growth Package</a>
+                                    <a href="services.html#enterprise">Enterprise Solution</a>
+                                    <a href="services.html#custom" class="cta-link">Custom Strategy <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a href="case-studies.html">Case Studies</a></li>
+                    <li class="nav-item"><a href="about.html">About Us</a></li>
+                    <li class="nav-item"><a href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a href="blog.html">Blog</a></li>
+                    <li class="nav-item cta-nav"><a href="contact.html#consultation" class="btn-nav">Get Free Audit</a></li>
+                </ul>
+
+                <!-- Mobile Menu Toggle -->
+                <div class="hamburger" id="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+                <!-- Admin Portal Button in Header -->
+<div class="admin-portal">
+    <!-- Admin Login/Logout Button -->
+    <button id="adminPortalBtn" class="admin-portal-btn">
+        <i class="fas fa-user-shield"></i>
+        <span id="adminBtnText">Admin Login</span>
+    </button>
+    
+    <!-- Admin Mini Panel (Dropdown) -->
+    <div id="adminMiniPanel" class="admin-mini-panel">
+        <div class="admin-mini-header">
+            <h4><i class="fas fa-tachometer-alt"></i> Admin Portal</h4>
+            <button class="admin-mini-close">&times;</button>
+        </div>
+        
+        <div class="admin-mini-content">
+            <!-- Quick Stats -->
+            <div class="admin-quick-stats">
+                <div class="mini-stat">
+                    <i class="fas fa-chart-line"></i>
+                    <div>
+                        <strong>245</strong>
+                        <small>Leads Today</small>
+                    </div>
+                </div>
+                <div class="mini-stat">
+                    <i class="fas fa-rupee-sign"></i>
+                    <div>
+                        <strong>₹2.4M</strong>
+                        <small>Revenue</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div class="admin-quick-links">
+                <a href="admin-dashboard.html" class="mini-link">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-dashboard.html#posts" class="mini-link">
+                    <i class="fas fa-newspaper"></i>
+                    <span>Manage Content</span>
+                </a>
+                <a href="admin-dashboard.html#clients" class="mini-link">
+                    <i class="fas fa-users"></i>
+                    <span>Clients</span>
+                </a>
+                <a href="admin-dashboard.html#analytics" class="mini-link">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics</span>
+                </a>
+            </div>
+            
+            <!-- System Status -->
+            <div class="admin-system-status">
+                <div class="status-item">
+                    <span>Server Status</span>
+                    <span class="status-indicator online"></span>
+                </div>
+                <div class="status-item">
+                    <span>Last Backup</span>
+                    <span class="status-time">Today 02:00 AM</span>
+                </div>
+            </div>
+            
+            <!-- Admin Actions -->
+            <div class="admin-mini-actions">
+                <button id="fullDashboardBtn" class="btn-admin-full">
+                    <i class="fas fa-external-link-alt"></i> Full Dashboard
+                </button>
+                <button id="logoutBtn" class="btn-admin-logout" style="display: none;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+                
+            </nav>
+        </div>
+    </header>
+
+    <!-- About Hero -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up">
+                <h1 class="hero-title">About TechbyHIT</h1>
+                <p class="hero-description">
+                    We are a <span class="highlight">premier digital marketing agency</span> based in India, 
+                    dedicated to driving measurable business growth through data-driven strategies and 
+                    innovative digital solutions.
+                </p>
+                <div class="hero-cta">
+                    <a href="#story" class="btn-primary">
+                        <span>Our Story</span>
+                        <i class="fas fa-arrow-down"></i>
+                    </a>
+                    <a href="#team" class="btn-secondary">
+                        <span>Meet Our Team</span>
+                        <i class="fas fa-users"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story -->
+    <section class="story-section" id="story">
+        <div class="container">
+            <div class="story-content" data-aos="fade-up">
+                <div class="story-text">
+                    <h2>Our Journey: From Startup to Industry Leader</h2>
+                    <p>
+                        Founded in 2015, TechbyHIT began as a small digital marketing startup with a big vision: 
+                        to help businesses thrive in the digital age through innovative, data-driven marketing strategies.
+                    </p>
+                    <p>
+                        What started as a team of three passionate marketers has grown into a full-service 
+                        digital marketing agency serving clients across India and globally. Our journey has been 
+                        marked by continuous learning, adaptation to evolving digital trends, and an unwavering 
+                        commitment to delivering exceptional results for our clients.
+                    </p>
+                    <p>
+                        Today, we're proud to have worked with over 200 clients across diverse industries, 
+                        delivering measurable growth and building lasting partnerships based on trust, transparency, 
+                        and tangible results.
+                    </p>
+                    
+                    <div class="milestones">
+                        <div class="milestone-item">
+                            <div class="milestone-year">2015</div>
+                            <div class="milestone-text">Founded with 3 team members</div>
+                        </div>
+                        <div class="milestone-item">
+                            <div class="milestone-year">2017</div>
+                            <div class="milestone-text">First 50 clients onboarded</div>
+                        </div>
+                        <div class="milestone-item">
+                            <div class="milestone-year">2019</div>
+                            <div class="milestone-text">Expanded to 20+ team members</div>
+                        </div>
+                        <div class="milestone-item">
+                            <div class="milestone-year">2024</div>
+                            <div class="milestone-text">200+ successful projects</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="story-image" data-aos="fade-left">
+                    <div style="background-color: var(--light-color); height: 400px; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center;">
+                        <div style="text-align: center; padding: 2rem;">
+                            <div style="font-size: 4rem; color: var(--secondary-color); margin-bottom: 1rem;">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3 style="color: var(--primary-color); margin-bottom: 1rem;">Growth Timeline</h3>
+                            <p style="color: var(--text-light);">9 years of digital marketing excellence</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission & Vision -->
+    <section class="values-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Our Mission & Vision</h2>
+                <p class="section-description">
+                    Driving digital transformation through innovative strategies and measurable results
+                </p>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card" data-aos="fade-up">
+                    <div class="value-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Our Mission</h3>
+                    <p>
+                        To empower businesses with data-driven digital marketing solutions that drive 
+                        sustainable growth, enhance online visibility, and deliver exceptional ROI.
+                    </p>
+                </div>
+                
+                <div class="value-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="value-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Our Vision</h3>
+                    <p>
+                        To be the most trusted digital marketing partner for businesses worldwide, 
+                        recognized for innovation, results, and exceptional client experiences.
+                    </p>
+                </div>
+                
+                <div class="value-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="value-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Our Promise</h3>
+                    <p>
+                        Transparent partnerships, measurable results, and continuous optimization to 
+                        ensure our clients achieve their digital marketing goals.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Values -->
+    <section class="values-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Our Core Values</h2>
+                <p class="section-description">
+                    The principles that guide everything we do
+                </p>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card" data-aos="fade-up">
+                    <div class="value-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Data-Driven</h3>
+                    <p>
+                        Every decision is backed by data and analytics. We measure, analyze, and 
+                        optimize continuously to ensure optimal results.
+                    </p>
+                </div>
+                
+                <div class="value-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="value-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Innovation</h3>
+                    <p>
+                        We stay ahead of digital trends and constantly explore new technologies 
+                        and strategies to deliver cutting-edge solutions.
+                    </p>
+                </div>
+                
+                <div class="value-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="value-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Collaboration</h3>
+                    <p>
+                        We work as partners with our clients, involving them in the process and 
+                        maintaining open communication throughout.
+                    </p>
+                </div>
+                
+                <div class="value-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="value-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Integrity</h3>
+                    <p>
+                        We believe in transparency, honesty, and ethical practices in all our 
+                        business dealings and client relationships.
+                    </p>
+                </div>
+                
+                <div class="value-card" data-aos="fade-up">
+                    <div class="value-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Excellence</h3>
+                    <p>
+                        We strive for excellence in every project, delivering quality work that 
+                        exceeds expectations and drives real business impact.
+                    </p>
+                </div>
+                
+                <div class="value-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="value-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Passion</h3>
+                    <p>
+                        Our team is passionate about digital marketing and dedicated to helping 
+                        our clients succeed in the digital landscape.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section" id="team">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Meet Our Leadership Team</h2>
+                <p class="section-description">
+                    Experienced professionals dedicated to your digital success
+                </p>
+            </div>
+            
+            <div class="team-grid">
+                <!-- Founder/CEO -->
+                <div class="team-card" data-aos="fade-up">
+                    <div class="team-image">
+                        <div class="team-overlay">
+                            <div class="team-social">
+                                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h3 class="team-name">Rahul Sharma</h3>
+                        <div class="team-role">Founder & CEO</div>
+                        <div class="team-experience">12+ years in Digital Marketing</div>
+                        <p>
+                            Rahul founded TechbyHIT with a vision to create a results-driven digital 
+                            marketing agency. With expertise in SEO and digital strategy, he leads 
+                            the company's vision and growth initiatives.
+                        </p>
+                        <div class="team-skills">
+                            <span class="skill-tag">Digital Strategy</span>
+                            <span class="skill-tag">SEO</span>
+                            <span class="skill-tag">Business Growth</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- SEO Head -->
+                <div class="team-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="team-image">
+                        <div class="team-overlay">
+                            <div class="team-social">
+                                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h3 class="team-name">Priya Patel</h3>
+                        <div class="team-role">Head of SEO</div>
+                        <div class="team-experience">8+ years in SEO</div>
+                        <p>
+                            Priya leads our SEO department with extensive experience in technical SEO, 
+                            content strategy, and link building. She has helped numerous clients achieve 
+                            top search rankings.
+                        </p>
+                        <div class="team-skills">
+                            <span class="skill-tag">Technical SEO</span>
+                            <span class="skill-tag">Content Strategy</span>
+                            <span class="skill-tag">Analytics</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- PPC Head -->
+                <div class="team-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="team-image">
+                        <div class="team-overlay">
+                            <div class="team-social">
+                                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h3 class="team-name">Amit Kumar</h3>
+                        <div class="team-role">Head of PPC</div>
+                        <div class="team-experience">7+ years in PPC</div>
+                        <p>
+                            Amit specializes in creating high-converting PPC campaigns across Google, 
+                            Facebook, and LinkedIn. His data-driven approach maximizes ROI for our clients.
+                        </p>
+                        <div class="team-skills">
+                            <span class="skill-tag">Google Ads</span>
+                            <span class="skill-tag">Facebook Ads</span>
+                            <span class="skill-tag">Conversion Optimization</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Creative Head -->
+                <div class="team-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="team-image">
+                        <div class="team-overlay">
+                            <div class="team-social">
+                                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h3 class="team-name">Neha Singh</h3>
+                        <div class="team-role">Creative Director</div>
+                        <div class="team-experience">9+ years in Design</div>
+                        <p>
+                            Neha leads our creative team, bringing brands to life through stunning 
+                            visuals, compelling designs, and engaging content that resonates with audiences.
+                        </p>
+                        <div class="team-skills">
+                            <span class="skill-tag">UI/UX Design</span>
+                            <span class="skill-tag">Branding</span>
+                            <span class="skill-tag">Content Creation</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Content Head -->
+                <div class="team-card" data-aos="fade-up">
+                    <div class="team-image">
+                        <div class="team-overlay">
+                            <div class="team-social">
+                                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h3 class="team-name">Sneha Verma</h3>
+                        <div class="team-role">Head of Content</div>
+                        <div class="team-experience">6+ years in Content Marketing</div>
+                        <p>
+                            Sneha oversees our content strategy, ensuring every piece of content 
+                            aligns with brand voice, engages audiences, and drives conversions.
+                        </p>
+                        <div class="team-skills">
+                            <span class="skill-tag">Content Strategy</span>
+                            <span class="skill-tag">Copywriting</span>
+                            <span class="skill-tag">SEO Writing</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Web Development Head -->
+                <div class="team-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="team-image">
+                        <div class="team-overlay">
+                            <div class="team-social">
+                                <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                                <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                                <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="team-content">
+                        <h3 class="team-name">Raj Mehta</h3>
+                        <div class="team-role">Head of Web Development</div>
+                        <div class="team-experience">10+ years in Development</div>
+                        <p>
+                            Raj leads our web development team, creating high-performance websites 
+                            and applications that provide exceptional user experiences and drive conversions.
+                        </p>
+                        <div class="team-skills">
+                            <span class="skill-tag">Web Development</span>
+                            <span class="skill-tag">E-commerce</span>
+                            <span class="skill-tag">Performance Optimization</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Approach -->
+    <section class="approach-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Our Approach to Digital Marketing</h2>
+                <p class="section-description">
+                    A structured methodology that ensures consistent results
+                </p>
+            </div>
+            
+            <div class="approach-steps">
+                <div class="approach-step" data-aos="fade-up">
+                    <div class="step-number">1</div>
+                    <h3>Discovery & Analysis</h3>
+                    <p>
+                        We begin by thoroughly understanding your business, goals, target audience, 
+                        and competition to develop a customized digital strategy.
+                    </p>
+                </div>
+                
+                <div class="approach-step" data-aos="fade-up" data-aos-delay="100">
+                    <div class="step-number">2</div>
+                    <h3>Strategy Development</h3>
+                    <p>
+                        Based on our analysis, we create a comprehensive digital marketing strategy 
+                        with clear objectives, KPIs, and implementation roadmap.
+                    </p>
+                </div>
+                
+                <div class="approach-step" data-aos="fade-up" data-aos-delay="200">
+                    <div class="step-number">3</div>
+                    <h3>Execution & Optimization</h3>
+                    <p>
+                        Our expert team executes the strategy while continuously monitoring performance 
+                        and optimizing campaigns for maximum results.
+                    </p>
+                </div>
+                
+                <div class="approach-step" data-aos="fade-up" data-aos-delay="300">
+                    <div class="step-number">4</div>
+                    <h3>Analysis & Reporting</h3>
+                    <p>
+                        We provide detailed performance reports with actionable insights and 
+                        recommendations for continuous improvement and growth.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Recognition -->
+    <section class="clients-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Trusted by Leading Brands</h2>
+                <p class="section-description">
+                    We're proud to have worked with amazing companies across various industries
+                </p>
+            </div>
+            
+            <div class="client-logos-grid">
+                <div class="client-logo-item" data-aos="fade-up">
+                    <div style="font-weight: 700; color: var(--primary-color);">TechCorp</div>
+                </div>
+                <div class="client-logo-item" data-aos="fade-up" data-aos-delay="100">
+                    <div style="font-weight: 700; color: var(--primary-color);">Global Retail</div>
+                </div>
+                <div class="client-logo-item" data-aos="fade-up" data-aos-delay="200">
+                    <div style="font-weight: 700; color: var(--primary-color);">FinTech Solutions</div>
+                </div>
+                <div class="client-logo-item" data-aos="fade-up" data-aos-delay="300">
+                    <div style="font-weight: 700; color: var(--primary-color);">HealthPlus</div>
+                </div>
+                <div class="client-logo-item" data-aos="fade-up">
+                    <div style="font-weight: 700; color: var(--primary-color);">EduLearn</div>
+                </div>
+                <div class="client-logo-item" data-aos="fade-up" data-aos-delay="100">
+                    <div style="font-weight: 700; color: var(--primary-color);">AutoMotive</div>
+                </div>
+                <div class="client-logo-item" data-aos="fade-up" data-aos-delay="200">
+                    <div style="font-weight: 700; color: var(--primary-color);">FoodChain</div>
+                </div>
+                <div class="client-logo-item" data-aos="fade-up" data-aos-delay="300">
+                    <div style="font-weight: 700; color: var(--primary-color);">StyleHub</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content" data-aos="zoom-in">
+                <h2 class="cta-title">Ready to Work With Our Team?</h2>
+                <p class="cta-description">
+                    Partner with experienced professionals who are passionate about driving your digital success.
+                </p>
+                <div class="cta-buttons">
+                    <a href="contact.html#consultation" class="btn-primary btn-large">
+                        <span>Schedule a Consultation</span>
+                        <i class="fas fa-calendar-check"></i>
+                    </a>
+                    <a href="portfolio.html" class="btn-secondary btn-large">
+                        <span>View Our Work</span>
+                        <i class="fas fa-briefcase"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+      <div class="floating-buttons middle-bottom">
+    <!-- Instagram Button -->
+    <a href="https://instagram.com/techbyhit" target="_blank" class="floating-btn instagram-btn" aria-label="Follow us on Instagram">
+        <svg class="instagram-icon" viewBox="0 0 24 24" width="24" height="24">
+            <path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+        </svg>
+        <span class="btn-tooltip">Follow us on Instagram</span>
+    </a>
+    
+    <!-- Email Button -->
+    <a href="mailto:contact@techbyhit.com" class="floating-btn email-btn" aria-label="Email us at contact@techbyhit.com">
+        <svg class="email-icon" viewBox="0 0 24 24" width="24" height="24">
+            <path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+        <span class="btn-tooltip">contact@techbyhit.com</span>
+    </a>
+</div>
+
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Company Info -->
+                <div class="footer-column">
+                      <a href="index.html" class="footer-logo">
+                         <span class="logo-image-wrapper">
+        <img src="IMG_6817.PNG" alt="TechbyHIT Logo" class="logo-img">
+    </span>
+    <span class="logo-text-container">
+        <span class="logo-text">Techby<span class="logo-highlight">HIT</span></span>
+        <span class="logo-tagline">High Impact Team(Digital Marketing)</span>
+    </span>
+                        
+                    </a>
+                    <p class="footer-description">
+                        We are a premier digital marketing agency specializing in data-driven 
+                        strategies that deliver measurable results for businesses worldwide.
+                    </p>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:+917719606181">+91 7719606181</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:contact@techbyhit.com">contact@techbyhit.com</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>India - Serving Clients Globally</span>
+                        </div>
+                    </div>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-column">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">All Services</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="case-studies.html">Case Studies</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services Links -->
+                <div class="footer-column">
+                    <h3 class="footer-title">Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="services.html#seo">SEO Services</a></li>
+                        <li><a href="services.html#ppc">PPC Advertising</a></li>
+                        <li><a href="services.html#smm">Social Media Marketing</a></li>
+                        <li><a href="services.html#content">Content Marketing</a></li>
+                        <li><a href="services.html#email">Email Marketing</a></li>
+                        <li><a href="services.html#web">Web Development</a></li>
+                        <li><a href="services.html#automation">Marketing Automation</a></li>
+                        <li><a href="services.html#analytics">Analytics & Reporting</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="footer-column">
+                    <h3 class="footer-title">Stay Updated</h3>
+                    <p class="footer-newsletter-text">
+                        Subscribe to our newsletter for the latest digital marketing tips, 
+                        industry insights, and exclusive offers.
+                    </p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <div class="input-group">
+                            <input type="email" placeholder="Your email address" required>
+                            <button type="submit">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <p class="newsletter-note">
+                            <i class="fas fa-lock"></i>
+                            We respect your privacy. Unsubscribe at any time.
+                        </p>
+                    </form>
+                    <div class="footer-badges">
+                        <div class="badge">Google Partner</div>
+                        <div class="badge">Meta Certified</div>
+                        <div class="badge">ISO Certified</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p class="copyright">
+                        © <span id="currentYear"></span> TechbyHIT Digital Marketing Agency. All rights reserved.
+                    </p>
+                    <div class="footer-bottom-links">
+                        <a href="terms.html">Terms of Service</a>
+                        <a href="privacy.html">Privacy Policy</a>
+                        <a href="sitemap.html">Sitemap</a>
+                        <a href="admin-login.html">Admin Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | TechbyHIT - Digital Marketing Agency</title>
+    <meta name="description" content="Get in touch with TechbyHIT Digital Marketing Agency. Contact us for SEO, PPC, Social Media, Web Design, and other digital marketing services.">
+    
+    <!-- Same head content as index.html -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/x-icon" href="IMG_6817.PNG">
+    <style>
+        /* Contact specific styles */
+        .contact-hero {
+            background: linear-gradient(135deg, #0F1B37 0%, #1A2B4D 100%);
+            color: white;
+            padding: 8rem 0 4rem;
+            text-align: center;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            padding: 4rem 0;
+        }
+        
+        @media (min-width: 992px) {
+            .contact-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        .contact-info {
+            padding: 2rem;
+        }
+        
+        .contact-methods {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .contact-method {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background-color: white;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-medium);
+        }
+        
+        .contact-method:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .method-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(0, 174, 239, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .method-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .method-content a {
+            color: var(--text-color);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+        
+        .method-content a:hover {
+            color: var(--accent-color);
+        }
+        
+        .working-hours {
+            background-color: var(--light-color);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            margin-top: 2rem;
+        }
+        
+        .hours-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #E9ECEF;
+        }
+        
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .contact-form-container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #E9ECEF;
+            border-radius: var(--radius-md);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: all var(--transition-fast);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 0 3px rgba(0, 174, 239, 0.1);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%236C757D' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14L2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 16px;
+            padding-right: 3rem;
+        }
+        
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .form-check-input {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .form-check-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-submit:hover {
+            background-color: #E55A2B;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .map-section {
+            padding: 4rem 0;
+            background-color: var(--light-color);
+        }
+        
+        .map-container {
+            height: 400px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .faq-section {
+            padding: 4rem 0;
+        }
+        
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .faq-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .faq-item {
+            background-color: white;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .faq-question {
+            padding: 1.5rem;
+            background-color: var(--light-color);
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color var(--transition-fast);
+        }
+        
+        .faq-question:hover {
+            background-color: #E9ECEF;
+        }
+        
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all var(--transition-medium);
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 1.5rem;
+            max-height: 500px;
+        }
+        
+        .faq-toggle {
+            transition: transform var(--transition-fast);
+        }
+        
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body>
+    <!-- Same header as index.html -->
+     <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <!-- Logo -->
+                   <a href="index.html" class="logo">
+    <span class="logo-image-wrapper">
+        <img src="IMG_6817.PNG" alt="TechbyHIT Logo" class="logo-img">
+    </span>
+    <span class="logo-text-container">
+        <span class="logo-text">Techby<span class="logo-highlight">HIT</span></span>
+        <span class="logo-tagline">High Impact Team(Digital Marketing)</span>
+    </span>
+</a>
+           
+
+                <!-- Desktop Navigation -->
+                <ul class="nav-menu">
+                    <li class="nav-item active"><a href="index.html">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="services.html" class="dropdown-toggle">Services <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu mega-menu">
+                            <div class="mega-menu-content">
+                                <!-- Core Services -->
+                                <div class="mega-column">
+                                    <h4>Core Services</h4>
+                                    <a href="services.html#seo">SEO Services</a>
+                                    <a href="services.html#smm">Social Media Marketing</a>
+                                    <a href="services.html#ppc">PPC Advertising</a>
+                                    <a href="services.html#content">Content Marketing</a>
+                                    <a href="services.html#email">Email Marketing</a>
+                                    <a href="services.html#web">Web Development</a>
+                                </div>
+                                <!-- Advanced Services -->
+                                <div class="mega-column">
+                                    <h4>Advanced Services</h4>
+                                    <a href="services.html#branding">Branding & Creative</a>
+                                    <a href="services.html#automation">Marketing Automation</a>
+                                    <a href="services.html#video">Video Marketing</a>
+                                    <a href="services.html#influencer">Influencer Marketing</a>
+                                    <a href="services.html#orm">Online Reputation Management</a>
+                                    <a href="services.html#affiliate">Affiliate Marketing</a>
+                                </div>
+                                <!-- Analytics Services -->
+                                <div class="mega-column">
+                                    <h4>Analytics & Data</h4>
+                                    <a href="services.html#analytics">Marketing Analytics</a>
+                                    <a href="services.html#leads">Lead Generation</a>
+                                    <a href="services.html#consulting">Strategy Consulting</a>
+                                    <a href="services.html#cro">Conversion Rate Optimization</a>
+                                    <a href="services.html#ecommerce">E-commerce Marketing</a>
+                                    <a href="services.html#local">Local SEO</a>
+                                </div>
+                                <!-- Service Packages -->
+                                <div class="mega-column highlight">
+                                    <h4>Service Packages</h4>
+                                    <a href="services.html#starter">Starter Package</a>
+                                    <a href="services.html#growth">Growth Package</a>
+                                    <a href="services.html#enterprise">Enterprise Solution</a>
+                                    <a href="services.html#custom" class="cta-link">Custom Strategy <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a href="case-studies.html">Case Studies</a></li>
+                    <li class="nav-item"><a href="about.html">About Us</a></li>
+                    <li class="nav-item"><a href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a href="blog.html">Blog</a></li>
+                    <li class="nav-item cta-nav"><a href="contact.html#consultation" class="btn-nav">Get Free Audit</a></li>
+                </ul>
+
+                <!-- Mobile Menu Toggle -->
+                <div class="hamburger" id="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+                <!-- Admin Portal Button in Header -->
+<div class="admin-portal">
+    <!-- Admin Login/Logout Button -->
+    <button id="adminPortalBtn" class="admin-portal-btn">
+        <i class="fas fa-user-shield"></i>
+        <span id="adminBtnText">Admin Login</span>
+    </button>
+    
+    <!-- Admin Mini Panel (Dropdown) -->
+    <div id="adminMiniPanel" class="admin-mini-panel">
+        <div class="admin-mini-header">
+            <h4><i class="fas fa-tachometer-alt"></i> Admin Portal</h4>
+            <button class="admin-mini-close">&times;</button>
+        </div>
+        
+        <div class="admin-mini-content">
+            <!-- Quick Stats -->
+            <div class="admin-quick-stats">
+                <div class="mini-stat">
+                    <i class="fas fa-chart-line"></i>
+                    <div>
+                        <strong>245</strong>
+                        <small>Leads Today</small>
+                    </div>
+                </div>
+                <div class="mini-stat">
+                    <i class="fas fa-rupee-sign"></i>
+                    <div>
+                        <strong>₹2.4M</strong>
+                        <small>Revenue</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div class="admin-quick-links">
+                <a href="admin-dashboard.html" class="mini-link">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-dashboard.html#posts" class="mini-link">
+                    <i class="fas fa-newspaper"></i>
+                    <span>Manage Content</span>
+                </a>
+                <a href="admin-dashboard.html#clients" class="mini-link">
+                    <i class="fas fa-users"></i>
+                    <span>Clients</span>
+                </a>
+                <a href="admin-dashboard.html#analytics" class="mini-link">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics</span>
+                </a>
+            </div>
+            
+            <!-- System Status -->
+            <div class="admin-system-status">
+                <div class="status-item">
+                    <span>Server Status</span>
+                    <span class="status-indicator online"></span>
+                </div>
+                <div class="status-item">
+                    <span>Last Backup</span>
+                    <span class="status-time">Today 02:00 AM</span>
+                </div>
+            </div>
+            
+            <!-- Admin Actions -->
+            <div class="admin-mini-actions">
+                <button id="fullDashboardBtn" class="btn-admin-full">
+                    <i class="fas fa-external-link-alt"></i> Full Dashboard
+                </button>
+                <button id="logoutBtn" class="btn-admin-logout" style="display: none;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+                
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contact Hero -->
+    <section class="contact-hero">
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up">
+                <h1 class="hero-title">Let's Transform Your Digital Presence</h1>
+                <p class="hero-description">
+                    Ready to discuss your project? <span class="highlight">Get in touch</span> with our team for a 
+                    free consultation and personalized digital marketing strategy.
+                </p>
+                <div class="hero-cta">
+                    <a href="#contact-form" class="btn-primary">
+                        <span>Send Message</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </a>
+                    <a href="tel:+917719606181" class="btn-secondary">
+                        <span>Call Now</span>
+                        <i class="fas fa-phone"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Grid -->
+    <section class="contact-main">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Information -->
+                <div class="contact-info" data-aos="fade-right">
+                    <h2>Get in Touch</h2>
+                    <p>
+                        Have questions about our services? Ready to start your digital marketing journey? 
+                        Reach out to us through any of these channels.
+                    </p>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <div class="method-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="method-content">
+                                <h3>Phone</h3>
+                                <a href="tel:+917719606181">+91 7719606181</a>
+                                <p>Mon-Fri, 9AM-6PM IST</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="method-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="method-content">
+                                <h3>Email</h3>
+                                <a href="mailto:contact@techbyhit.com">contact@techbyhit.com</a>
+                                <p>Response within 24 hours</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="method-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div class="method-content">
+                                <h3>WhatsApp</h3>
+                                <a href="https://wa.me/917719606181">+91 7719606181</a>
+                                <p>Quick chat support</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <div class="method-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="method-content">
+                                <h3>Location</h3>
+                                <p>India - Serving Clients Globally</p>
+                                <p>Remote & On-site Services Available</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="working-hours">
+                        <h3>Working Hours</h3>
+                        <ul class="hours-list">
+                            <li>
+                                <span>Monday - Friday</span>
+                                <span>9:00 AM - 6:00 PM</span>
+                            </li>
+                            <li>
+                                <span>Saturday</span>
+                                <span>10:00 AM - 4:00 PM</span>
+                            </li>
+                            <li>
+                                <span>Sunday</span>
+                                <span>Emergency Support Only</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="social-contact" style="margin-top: 2rem;">
+                        <h3>Connect With Us</h3>
+                        <div class="social-icons" style="display: flex; gap: 1rem; margin-top: 1rem;">
+                            <a href="#" style="width: 40px; height: 40px; background-color: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" style="width: 40px; height: 40px; background-color: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" style="width: 40px; height: 40px; background-color: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" style="width: 40px; height: 40px; background-color: var(--primary-color); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="contact-form-container" data-aos="fade-left" id="contact-form">
+                    <h2>Send Us a Message</h2>
+                    <p>Fill out the form below and we'll get back to you within 24 hours.</p>
+                    
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Full Name *</label>
+                            <input type="text" id="name" name="name" class="form-control" placeholder="Enter your full name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email Address *</label>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email address" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone" class="form-label">Phone Number</label>
+                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="Enter your phone number">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="company" class="form-label">Company Name</label>
+                            <input type="text" id="company" name="company" class="form-control" placeholder="Enter your company name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="service" class="form-label">Service Interested In *</label>
+                            <select id="service" name="service" class="form-control form-select" required>
+                                <option value="">Select a service</option>
+                                <option value="seo">Search Engine Optimization (SEO)</option>
+                                <option value="ppc">Pay-Per-Click Advertising (PPC)</option>
+                                <option value="smm">Social Media Marketing</option>
+                                <option value="content">Content Marketing</option>
+                                <option value="email">Email Marketing</option>
+                                <option value="web">Web Design & Development</option>
+                                <option value="branding">Branding & Creative</option>
+                                <option value="automation">Marketing Automation</option>
+                                <option value="video">Video Marketing</option>
+                                <option value="influencer">Influencer Marketing</option>
+                                <option value="orm">Online Reputation Management</option>
+                                <option value="affiliate">Affiliate Marketing</option>
+                                <option value="analytics">Marketing Analytics</option>
+                                <option value="leads">Lead Generation</option>
+                                <option value="package">Service Package</option>
+                                <option value="consultation">Strategy Consultation</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="budget" class="form-label">Monthly Budget</label>
+                            <select id="budget" name="budget" class="form-control form-select">
+                                <option value="">Select budget range</option>
+                                <option value="under-10k">Under ₹10,000</option>
+                                <option value="10k-25k">₹10,000 - ₹25,000</option>
+                                <option value="25k-50k">₹25,000 - ₹50,000</option>
+                                <option value="50k-1l">₹50,000 - ₹1,00,000</option>
+                                <option value="1l-plus">₹1,00,000+</option>
+                                <option value="custom">Custom Budget</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message" class="form-label">Project Details *</label>
+                            <textarea id="message" name="message" class="form-control" placeholder="Tell us about your project, goals, and any specific requirements..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">How did you hear about us?</label>
+                            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem;">
+                                <label class="form-check">
+                                    <input type="radio" name="source" value="search" class="form-check-input">
+                                    <span class="form-check-label">Search Engine</span>
+                                </label>
+                                <label class="form-check">
+                                    <input type="radio" name="source" value="social" class="form-check-input">
+                                    <span class="form-check-label">Social Media</span>
+                                </label>
+                                <label class="form-check">
+                                    <input type="radio" name="source" value="referral" class="form-check-input">
+                                    <span class="form-check-label">Referral</span>
+                                </label>
+                                <label class="form-check">
+                                    <input type="radio" name="source" value="ad" class="form-check-input">
+                                    <span class="form-check-label">Online Ad</span>
+                                </label>
+                                <label class="form-check">
+                                    <input type="radio" name="source" value="portfolio" class="form-check-input">
+                                    <span class="form-check-label">Our Portfolio</span>
+                                </label>
+                                <label class="form-check">
+                                    <input type="radio" name="source" value="other" class="form-check-input">
+                                    <span class="form-check-label">Other</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-check">
+                                <input type="checkbox" name="newsletter" class="form-check-input" checked>
+                                <span class="form-check-label">Subscribe to our newsletter for digital marketing tips and updates</span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-check">
+                                <input type="checkbox" name="agree" class="form-check-input" required>
+                                <span class="form-check-label">I agree to the <a href="privacy.html" style="color: var(--secondary-color);">Privacy Policy</a> and consent to being contacted</span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn-submit">
+                            <span>Send Message</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Our Location</h2>
+                <p class="section-description">
+                    Based in India, serving clients worldwide with remote digital marketing services
+                </p>
+            </div>
+            
+            <div class="map-container" data-aos="fade-up">
+                <!-- Google Maps Embed -->
+                <div style="width: 100%; height: 100%; background-color: var(--primary-color); display: flex; align-items: center; justify-content: center; color: white;">
+                    <div style="text-align: center; padding: 2rem;">
+                        <i class="fas fa-map-marker-alt" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                        <h3 style="margin-bottom: 1rem;">India - Global Services</h3>
+                        <p>Remote digital marketing services available worldwide</p>
+                        <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">
+                            Contact us for location-specific services and consultations
+                        </p>
+                    </div>
+                </div>
+                <!-- In production, replace with actual Google Maps embed code -->
+                <!--
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.962042420843!2d78.456789!3d17.385044!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTfCsDIzJzA2LjIiTiA3OMKwMjcnMjQuNCJF!5e0!3m2!1sen!2sin!4v1612345678901!5m2!1sen!2sin" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+                -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-description">
+                    Get answers to common questions about working with us
+                </p>
+            </div>
+            
+            <div class="faq-grid">
+                <div class="faq-item" data-aos="fade-up">
+                    <button class="faq-question">
+                        How soon can you start my project?
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We can typically start within 3-5 business days after the initial consultation and agreement. For larger projects, we may require additional time for planning and resource allocation.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+                    <button class="faq-question">
+                        What's your typical response time?
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We respond to all inquiries within 24 hours during business days. For urgent matters, you can reach us via WhatsApp or phone for immediate assistance.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+                    <button class="faq-question">
+                        Do you work with international clients?
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, we work with clients worldwide. All our services are delivered remotely, and we're experienced in working across different time zones and markets.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+                    <button class="faq-question">
+                        What payment methods do you accept?
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We accept bank transfers, online payments (Razorpay), UPI, and major credit/debit cards. International clients can pay via PayPal or bank transfer.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-aos="fade-up">
+                    <button class="faq-question">
+                        Do you offer contract-based or project-based services?
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>We offer both! Most of our digital marketing services are offered on a monthly retainer basis, while web design and one-time projects are priced per project.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="100">
+                    <button class="faq-question">
+                        Can I see examples of your work?
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Absolutely! Check out our <a href="portfolio.html" style="color: var(--secondary-color);">Portfolio</a> and <a href="case-studies.html" style="color: var(--secondary-color);">Case Studies</a> pages to see detailed examples of our work and results.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="200">
+                    <button class="faq-question">
+                        What's included in the free consultation?
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Our free consultation includes a 30-45 minute discussion about your business, goals, current challenges, and a preliminary assessment of your digital presence with actionable recommendations.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" data-aos="fade-up" data-aos-delay="300">
+                    <button class="faq-question">
+                        Do you provide ongoing support?
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes, all our monthly services include ongoing support, regular reporting, and continuous optimization. We also offer dedicated support packages for additional assistance.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Contact CTA -->
+    <section class="cta-section bg-light">
+        <div class="container">
+            <div class="cta-content" data-aos="zoom-in">
+                <h2 class="cta-title">Still Have Questions?</h2>
+                <p class="cta-description">
+                    Reach out directly for immediate assistance or schedule a detailed consultation.
+                </p>
+                <div class="cta-buttons">
+                    <a href="tel:+917719606181" class="btn-primary btn-large">
+                        <span>Call Now: +91 7719606181</span>
+                        <i class="fas fa-phone"></i>
+                    </a>
+                    <a href="https://wa.me/917719606181" class="btn-secondary btn-large" target="_blank">
+                        <span>WhatsApp Chat</span>
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <a href="https://wa.me/917719606181?text=Hi%20TechbyHIT%20Team,%20I%20want%20to%20discuss%20a%20project" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+      <div class="floating-buttons middle-bottom">
+    <!-- Instagram Button -->
+    <a href="https://instagram.com/techbyhit" target="_blank" class="floating-btn instagram-btn" aria-label="Follow us on Instagram">
+        <svg class="instagram-icon" viewBox="0 0 24 24" width="24" height="24">
+            <path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+        </svg>
+        <span class="btn-tooltip">Follow us on Instagram</span>
+    </a>
+    
+    <!-- Email Button -->
+    <a href="mailto:contact@techbyhit.com" class="floating-btn email-btn" aria-label="Email us at contact@techbyhit.com">
+        <svg class="email-icon" viewBox="0 0 24 24" width="24" height="24">
+            <path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+        <span class="btn-tooltip">contact@techbyhit.com</span>
+    </a>
+</div>
+
+  <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Company Info -->
+                <div class="footer-column">
+                       <a href="index.html" class="footer-logo">
+                         <span class="logo-image-wrapper">
+        <img src="IMG_6817.PNG" alt="TechbyHIT Logo" class="logo-img">
+    </span>
+    <span class="logo-text-container">
+        <span class="logo-text">Techby<span class="logo-highlight">HIT</span></span>
+        <span class="logo-tagline">High Impact Team(Digital Marketing)</span>
+    </span>
+                        
+                    </a>
+                    <p class="footer-description">
+                        We are a premier digital marketing agency specializing in data-driven 
+                        strategies that deliver measurable results for businesses worldwide.
+                    </p>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:+917719606181">+91 7719606181</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:contact@techbyhit.com">contact@techbyhit.com</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>India - Serving Clients Globally</span>
+                        </div>
+                    </div>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-column">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">All Services</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="case-studies.html">Case Studies</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services Links -->
+                <div class="footer-column">
+                    <h3 class="footer-title">Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="services.html#seo">SEO Services</a></li>
+                        <li><a href="services.html#ppc">PPC Advertising</a></li>
+                        <li><a href="services.html#smm">Social Media Marketing</a></li>
+                        <li><a href="services.html#content">Content Marketing</a></li>
+                        <li><a href="services.html#email">Email Marketing</a></li>
+                        <li><a href="services.html#web">Web Development</a></li>
+                        <li><a href="services.html#automation">Marketing Automation</a></li>
+                        <li><a href="services.html#analytics">Analytics & Reporting</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="footer-column">
+                    <h3 class="footer-title">Stay Updated</h3>
+                    <p class="footer-newsletter-text">
+                        Subscribe to our newsletter for the latest digital marketing tips, 
+                        industry insights, and exclusive offers.
+                    </p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <div class="input-group">
+                            <input type="email" placeholder="Your email address" required>
+                            <button type="submit">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <p class="newsletter-note">
+                            <i class="fas fa-lock"></i>
+                            We respect your privacy. Unsubscribe at any time.
+                        </p>
+                    </form>
+                    <div class="footer-badges">
+                        <div class="badge">Google Partner</div>
+                        <div class="badge">Meta Certified</div>
+                        <div class="badge">ISO Certified</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p class="copyright">
+                        © <span id="currentYear"></span> TechbyHIT Digital Marketing Agency. All rights reserved.
+                    </p>
+                    <div class="footer-bottom-links">
+                        <a href="terms.html">Terms of Service</a>
+                        <a href="privacy.html">Privacy Policy</a>
+                        <a href="sitemap.html">Sitemap</a>
+                        <a href="admin-login.html">Admin Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // FAQ functionality
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                // Close other items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+
+        // Contact form handling
+        const contactForm = document.getElementById('contactForm');
+        
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = new FormData(this);
+                const data = Object.fromEntries(formData);
+                
+                // Simple validation
+                if (!data.name || !data.email || !data.service || !data.message) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                
+                if (!data.agree) {
+                    alert('Please agree to the Privacy Policy');
+                    return;
+                }
+                
+                // Show success message
+                alert('Thank you for your message! We will get back to you within 24 hours.');
+                
+                // In production, you would send this data to your server
+                // Example: fetch('/api/contact', { method: 'POST', body: JSON.stringify(data) })
+                
+                // Reset form
+                this.reset();
+            });
+        }
+
+        // Pre-fill service from URL parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const serviceParam = urlParams.get('service');
+        const packageParam = urlParams.get('package');
+        
+        if (serviceParam && document.getElementById('service')) {
+            document.getElementById('service').value = serviceParam;
+        }
+        
+        if (packageParam && document.getElementById('service')) {
+            document.getElementById('service').value = 'package';
+            document.getElementById('message').value = `I'm interested in the ${packageParam} package. Please send me more details.`;
+        }
+
+        // Pre-fill case study request
+        const caseParam = urlParams.get('case');
+        if (caseParam && document.getElementById('message')) {
+            let caseMessage = '';
+            switch(caseParam) {
+                case 'seo-ecommerce':
+                    caseMessage = "I'm interested in achieving similar SEO results for my e-commerce business as shown in your case study.";
+                    break;
+                case 'ppc-b2b':
+                    caseMessage = "I'd like to discuss PPC lead generation for my B2B company similar to your case study results.";
+                    break;
+                case 'smm-wellness':
+                    caseMessage = "Interested in social media marketing for my wellness business similar to your case study.";
+                    break;
+            }
+            if (caseMessage) {
+                document.getElementById('message').value = caseMessage;
+            }
+        }
+    </script>
+    <script>
+document.getElementById('contactForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const btn = this.querySelector('.btn-submit');
+    const originalHTML = btn.innerHTML;
+    
+    // Show loading
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+    btn.disabled = true;
+    
+    try {
+        // Get form data
+        const formData = {
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            phone: document.getElementById('phone').value || '',
+            company: document.getElementById('company').value || '',
+            service: document.getElementById('service').value,
+            budget: document.getElementById('budget').value || '',
+            message: document.getElementById('message').value,
+            source: document.querySelector('input[name="source"]:checked')?.value || 'Direct'
+        };
+        
+        // Send to backend
+        const response = await fetch('http://localhost:3000/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(formData)
+        });
+        
+        const result = await response.json();
+        
+        // Show success
+        alert('✅ ' + result.message);
+        
+        // Reset form
+        if (result.success) {
+            this.reset();
+        }
+        
+    } catch (error) {
+        console.error('Error:', error);
+        alert('⚠️ Could not send form. Please call us at 7207206181');
+    } finally {
+        // Reset button
+        btn.innerHTML = originalHTML;
+        btn.disabled = false;
+    }
+});
+</script>
+</body>
+</html>

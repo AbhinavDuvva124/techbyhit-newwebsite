@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Studies | TechbyHIT - Digital Marketing Success Stories</title>
+    <meta name="description" content="Detailed case studies showcasing our successful digital marketing projects and measurable results.">
+    
+    <!-- Same head content as index.html -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/x-icon" href="IMG_6817.PNG">
+    <style>
+        /* Case Studies specific styles */
+        .case-studies-hero {
+            background: linear-gradient(135deg, #0F1B37 0%, #1A2B4D 100%);
+            color: white;
+            padding: 8rem 0 4rem;
+            text-align: center;
+        }
+        
+        .case-study-filters {
+            background-color: var(--light-color);
+            padding: 2rem 0;
+        }
+        
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        .filter-tab {
+            padding: 0.75rem 2rem;
+            background-color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .filter-tab:hover,
+        .filter-tab.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .case-studies-grid {
+            padding: 4rem 0;
+        }
+        
+        .case-study-card {
+            background-color: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 3rem;
+            transition: all var(--transition-medium);
+        }
+        
+        .case-study-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .case-study-header {
+            padding: 2rem;
+            border-bottom: 1px solid #E9ECEF;
+        }
+        
+        .case-study-category {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.25rem 1rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .case-study-title {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .case-study-client {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .case-study-summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .summary-item {
+            text-align: center;
+        }
+        
+        .summary-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            line-height: 1;
+        }
+        
+        .summary-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+        
+        .case-study-content {
+            padding: 2rem;
+        }
+        
+        .content-section {
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent-color);
+        }
+        
+        .challenge-list,
+        .strategy-list,
+        .results-list {
+            list-style: none;
+        }
+        
+        .challenge-list li,
+        .strategy-list li,
+        .results-list li {
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .challenge-list li:before {
+            content: '⚠️';
+            position: absolute;
+            left: 0;
+        }
+        
+        .strategy-list li:before {
+            content: '✅';
+            position: absolute;
+            left: 0;
+        }
+        
+        .results-list li:before {
+            content: '📈';
+            position: absolute;
+            left: 0;
+        }
+        
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        
+        .result-card {
+            background-color: var(--light-color);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--success);
+        }
+        
+        .result-card.negative {
+            border-left-color: var(--danger);
+        }
+        
+        .result-card h4 {
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .case-study-testimonial {
+            background-color: var(--light-color);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            margin: 2rem 0;
+            font-style: italic;
+            border-left: 4px solid var(--secondary-color);
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .author-info h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.25rem;
+        }
+        
+        .author-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .case-study-cta {
+            text-align: center;
+            padding: 2rem;
+            border-top: 1px solid #E9ECEF;
+        }
+        
+        .timeline-section {
+            background-color: var(--light-color);
+            padding: 4rem 0;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: 35px;
+            top: 0;
+            bottom: -3rem;
+            width: 2px;
+            background-color: var(--secondary-color);
+        }
+        
+        .timeline-item:last-child:before {
+            display: none;
+        }
+        
+        .timeline-marker {
+            width: 70px;
+            height: 70px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .timeline-content {
+            flex: 1;
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .timeline-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .case-study-summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .results-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+            }
+            
+            .timeline-item:before {
+                left: 35px;
+            }
+        }
+    </style>
+</head>
+<body class="case-studies-page">
+    <a href="https://wa.me/917719606181?text=Hi%20TechbyHIT%20Team,%20I%20want%20to%20discuss%20a%20project" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <!-- Same header as index.html -->
+     <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                <!-- Logo -->
+                   <a href="index.html" class="logo">
+    <span class="logo-image-wrapper">
+        <img src="IMG_6817.PNG" alt="TechbyHIT Logo" class="logo-img">
+    </span>
+    <span class="logo-text-container">
+        <span class="logo-text">Techby<span class="logo-highlight">HIT</span></span>
+        <span class="logo-tagline">High Impact Team(Digital Marketing)</span>
+    </span>
+</a>
+           
+
+                <!-- Desktop Navigation -->
+                <ul class="nav-menu">
+                    <li class="nav-item active"><a href="index.html">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="services.html" class="dropdown-toggle">Services <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu mega-menu">
+                            <div class="mega-menu-content">
+                                <!-- Core Services -->
+                                <div class="mega-column">
+                                    <h4>Core Services</h4>
+                                    <a href="services.html#seo">SEO Services</a>
+                                    <a href="services.html#smm">Social Media Marketing</a>
+                                    <a href="services.html#ppc">PPC Advertising</a>
+                                    <a href="services.html#content">Content Marketing</a>
+                                    <a href="services.html#email">Email Marketing</a>
+                                    <a href="services.html#web">Web Development</a>
+                                </div>
+                                <!-- Advanced Services -->
+                                <div class="mega-column">
+                                    <h4>Advanced Services</h4>
+                                    <a href="services.html#branding">Branding & Creative</a>
+                                    <a href="services.html#automation">Marketing Automation</a>
+                                    <a href="services.html#video">Video Marketing</a>
+                                    <a href="services.html#influencer">Influencer Marketing</a>
+                                    <a href="services.html#orm">Online Reputation Management</a>
+                                    <a href="services.html#affiliate">Affiliate Marketing</a>
+                                </div>
+                                <!-- Analytics Services -->
+                                <div class="mega-column">
+                                    <h4>Analytics & Data</h4>
+                                    <a href="services.html#analytics">Marketing Analytics</a>
+                                    <a href="services.html#leads">Lead Generation</a>
+                                    <a href="services.html#consulting">Strategy Consulting</a>
+                                    <a href="services.html#cro">Conversion Rate Optimization</a>
+                                    <a href="services.html#ecommerce">E-commerce Marketing</a>
+                                    <a href="services.html#local">Local SEO</a>
+                                </div>
+                                <!-- Service Packages -->
+                                <div class="mega-column highlight">
+                                    <h4>Service Packages</h4>
+                                    <a href="services.html#starter">Starter Package</a>
+                                    <a href="services.html#growth">Growth Package</a>
+                                    <a href="services.html#enterprise">Enterprise Solution</a>
+                                    <a href="services.html#custom" class="cta-link">Custom Strategy <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a href="case-studies.html">Case Studies</a></li>
+                    <li class="nav-item"><a href="about.html">About Us</a></li>
+                    <li class="nav-item"><a href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a href="blog.html">Blog</a></li>
+                    <li class="nav-item cta-nav"><a href="contact.html#consultation" class="btn-nav">Get Free Audit</a></li>
+                </ul>
+
+                <!-- Mobile Menu Toggle -->
+                <div class="hamburger" id="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+                <!-- Admin Portal Button in Header -->
+<div class="admin-portal">
+    <!-- Admin Login/Logout Button -->
+    <button id="adminPortalBtn" class="admin-portal-btn">
+        <i class="fas fa-user-shield"></i>
+        <span id="adminBtnText">Admin Login</span>
+    </button>
+    
+    <!-- Admin Mini Panel (Dropdown) -->
+    <div id="adminMiniPanel" class="admin-mini-panel">
+        <div class="admin-mini-header">
+            <h4><i class="fas fa-tachometer-alt"></i> Admin Portal</h4>
+            <button class="admin-mini-close">&times;</button>
+        </div>
+        
+        <div class="admin-mini-content">
+            <!-- Quick Stats -->
+            <div class="admin-quick-stats">
+                <div class="mini-stat">
+                    <i class="fas fa-chart-line"></i>
+                    <div>
+                        <strong>245</strong>
+                        <small>Leads Today</small>
+                    </div>
+                </div>
+                <div class="mini-stat">
+                    <i class="fas fa-rupee-sign"></i>
+                    <div>
+                        <strong>₹2.4M</strong>
+                        <small>Revenue</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div class="admin-quick-links">
+                <a href="admin-dashboard.html" class="mini-link">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-dashboard.html#posts" class="mini-link">
+                    <i class="fas fa-newspaper"></i>
+                    <span>Manage Content</span>
+                </a>
+                <a href="admin-dashboard.html#clients" class="mini-link">
+                    <i class="fas fa-users"></i>
+                    <span>Clients</span>
+                </a>
+                <a href="admin-dashboard.html#analytics" class="mini-link">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics</span>
+                </a>
+            </div>
+            
+            <!-- System Status -->
+            <div class="admin-system-status">
+                <div class="status-item">
+                    <span>Server Status</span>
+                    <span class="status-indicator online"></span>
+                </div>
+                <div class="status-item">
+                    <span>Last Backup</span>
+                    <span class="status-time">Today 02:00 AM</span>
+                </div>
+            </div>
+            
+            <!-- Admin Actions -->
+            <div class="admin-mini-actions">
+                <button id="fullDashboardBtn" class="btn-admin-full">
+                    <i class="fas fa-external-link-alt"></i> Full Dashboard
+                </button>
+                <button id="logoutBtn" class="btn-admin-logout" style="display: none;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+                
+            </nav>
+        </div>
+    </header>
+
+    <!-- Case Studies Hero -->
+    <section class="case-studies-hero">
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up">
+                <h1 class="hero-title">Digital Marketing Case Studies</h1>
+                <p class="hero-description">
+                    Explore our detailed case studies showcasing <span class="highlight">measurable results</span> 
+                    and successful strategies across various industries and digital marketing channels.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Filters -->
+    <section class="case-study-filters">
+        <div class="container">
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">All Case Studies</button>
+                <button class="filter-tab" data-filter="seo">SEO Success</button>
+                <button class="filter-tab" data-filter="ppc">PPC Results</button>
+                <button class="filter-tab" data-filter="smm">Social Media</button>
+                <button class="filter-tab" data-filter="web">Web Design</button>
+                <button class="filter-tab" data-filter="ecommerce">E-commerce</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies Grid -->
+    <section class="case-studies-grid">
+        <div class="container">
+            <!-- Case Study 1: E-commerce SEO -->
+            <div class="case-study-card" id="project1" data-category="seo ecommerce" data-aos="fade-up">
+                <div class="case-study-header">
+                    <div class="case-study-category">SEO & E-commerce</div>
+                    <h2 class="case-study-title">E-commerce SEO Transformation: 320% Traffic Increase</h2>
+                    <p class="case-study-client">Client: FashionHub India | Industry: E-commerce Retail</p>
+                    
+                    <div class="case-study-summary">
+                        <div class="summary-item">
+                            <div class="summary-value">320%</div>
+                            <div class="summary-label">Organic Traffic Increase</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-value">187%</div>
+                            <div class="summary-label">Sales Growth</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-value">45%</div>
+                            <div class="summary-label">Lower Customer Acquisition Cost</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-value">12 months</div>
+                            <div class="summary-label">Project Duration</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="case-study-content">
+                    <div class="content-section">
+                        <h3 class="section-title">Client Overview</h3>
+                        <p>FashionHub India is a leading online fashion retailer specializing in ethnic wear and contemporary fashion. Despite having a quality product range, they struggled with low organic visibility and declining sales.</p>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">The Challenge</h3>
+                        <ul class="challenge-list">
+                            <li>Low search engine rankings for key product categories</li>
+                            <li>High bounce rate (68%) and low session duration</li>
+                            <li>Poor mobile user experience affecting conversions</li>
+                            <li>Limited brand visibility beyond existing customer base</li>
+                            <li>Seasonal sales fluctuations with no consistent growth</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">Our Strategy</h3>
+                        <ul class="strategy-list">
+                            <li><strong>Technical SEO Audit:</strong> Identified and fixed crawl errors, improved site speed, and implemented structured data</li>
+                            <li><strong>Content Optimization:</strong> Created comprehensive product descriptions, category pages, and blog content</li>
+                            <li><strong>On-page SEO:</strong> Optimized meta tags, URLs, and internal linking structure</li>
+                            <li><strong>Link Building:</strong> Strategic outreach to fashion blogs and industry publications</li>
+                            <li><strong>Local SEO:</strong> Optimized for local search with location-specific landing pages</li>
+                            <li><strong>Mobile Optimization:</strong> Implemented responsive design improvements</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">Implementation & Execution</h3>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <h3>Month 1-2: Discovery & Analysis</h3>
+                                    <p>Comprehensive SEO audit, competitor analysis, and keyword research. Identified 250+ target keywords across product categories.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-marker">
+                                    <i class="fas fa-tools"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <h3>Month 3-4: Technical Implementation</h3>
+                                    <p>Fixed technical issues, implemented structured data, improved site speed from 4.2s to 1.8s load time.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-marker">
+                                    <i class="fas fa-edit"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <h3>Month 5-8: Content Development</h3>
+                                    <p>Created 150+ optimized product descriptions, 20 category pages, and 50 blog articles. Implemented content clusters around main product categories.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-marker">
+                                    <i class="fas fa-link"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <h3>Month 9-12: Link Building & Optimization</h3>
+                                    <p>Secured 85 quality backlinks from relevant domains. Continuous optimization based on performance data.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">Measurable Results</h3>
+                        <div class="results-grid">
+                            <div class="result-card">
+                                <h4>Organic Traffic</h4>
+                                <p><strong>320% increase</strong> from 15,000 to 63,000 monthly visits</p>
+                            </div>
+                            
+                            <div class="result-card">
+                                <h4>Keyword Rankings</h4>
+                                <p><strong>85 keywords</strong> now ranking on page 1 (from 12 initially)</p>
+                            </div>
+                            
+                            <div class="result-card">
+                                <h4>Conversion Rate</h4>
+                                <p><strong>2.1% to 3.8%</strong> overall website conversion rate improvement</p>
+                            </div>
+                            
+                            <div class="result-card">
+                                <h4>Sales Revenue</h4>
+                                <p><strong>₹4.2M to ₹12.1M</strong> monthly revenue from organic traffic</p>
+                            </div>
+                            
+                            <div class="result-card">
+                                <h4>Bounce Rate</h4>
+                                <p><strong>68% to 42%</strong> significant reduction in bounce rate</p>
+                            </div>
+                            
+                            <div class="result-card">
+                                <h4>Customer Acquisition Cost</h4>
+                                <p><strong>45% reduction</strong> in cost per customer from organic channels</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="case-study-testimonial">
+                        <p>"Working with TechbyHIT transformed our online business. Their comprehensive SEO strategy not only increased our traffic by 320% but fundamentally changed how we approach digital marketing. The team's expertise and dedication were evident throughout the 12-month engagement. We've seen consistent growth month over month, and the results speak for themselves. Highly recommended for any e-commerce business serious about growth."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">AP</div>
+                            <div class="author-info">
+                                <h4>Amit Patel</h4>
+                                <p>Founder & CEO, FashionHub India</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="case-study-cta">
+                        <a href="contact.html?case=seo-ecommerce" class="btn-primary">
+                            <span>Get Similar Results for Your Business</span>
+                            <i class="fas fa-chart-line"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Case Study 2: B2B PPC -->
+            <div class="case-study-card" id="project2" data-category="ppc" data-aos="fade-up">
+                <div class="case-study-header">
+                    <div class="case-study-category">PPC Advertising</div>
+                    <h2 class="case-study-title">B2B SaaS Lead Generation: 225% ROI Increase</h2>
+                    <p class="case-study-client">Client: TechSaaS Inc. | Industry: Software as a Service</p>
+                    
+                    <div class="case-study-summary">
+                        <div class="summary-item">
+                            <div class="summary-value">225%</div>
+                            <div class="summary-label">ROI Increase</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-value">45%</div>
+                            <div class="summary-label">Lower Cost Per Lead</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-value">+300</div>
+                            <div class="summary-label">Qualified Leads/Month</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-value">6 months</div>
+                            <div class="summary-label">Project Duration</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="case-study-content">
+                    <!-- Similar structure as Case Study 1 -->
+                    <div class="content-section">
+                        <h3 class="section-title">Client Overview</h3>
+                        <p>TechSaaS Inc. provides enterprise project management software to mid-sized and large businesses. They needed to scale lead generation while maintaining quality and controlling acquisition costs.</p>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">The Challenge</h3>
+                        <ul class="challenge-list">
+                            <li>High cost per lead (₹8,500+) with inconsistent quality</li>
+                            <li>Limited understanding of target audience behavior</li>
+                            <li>Inefficient ad spend allocation across platforms</li>
+                            <li>Poor conversion rates on landing pages</li>
+                            <li>Lack of proper tracking and attribution</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">Our Strategy</h3>
+                        <ul class="strategy-list">
+                            <li><strong>Audience Research:</strong> Developed detailed buyer personas and intent mapping</li>
+                            <li><strong>Platform Strategy:</strong> Focused on LinkedIn for B2B targeting with Google Search for intent-based leads</li>
+                            <li><strong>Ad Creative Testing:</strong> A/B tested 15+ ad variations across formats</li>
+                            <li><strong>Landing Page Optimization:</strong> Created dedicated, high-converting landing pages</li>
+                            <li><strong>Retargeting Strategy:</strong> Implemented multi-channel retargeting campaigns</li>
+                            <li><strong>Lead Scoring:</strong> Developed qualification criteria for sales team handoff</li>
+                        </ul>
+                    </div>
+                    
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">Measurable Results</h3>
+                        <div class="results-grid">
+                            <div class="result-card">
+                                <h4>Cost Per Lead</h4>
+                                <p><strong>₹8,500 to ₹4,650</strong> (45% reduction)</p>
+                            </div>
+                            
+                            <div class="result-card">
+                                <h4>Monthly Leads</h4>
+                                <p><strong>80 to 380</strong> qualified leads per month</p>
+                            </div>
+                            
+                            <div class="result-card">
+                                <h4>ROI</h4>
+                                <p><strong>125% to 350%</strong> return on ad spend</p>
+                            </div>
+                            
+                            <div class="result-card">
+                                <h4>Conversion Rate</h4>
+                                <p><strong>2.3% to 5.8%</strong> landing page conversion improvement</p>
+                            </div>
+                            
+                            <div class="result-card">
+                                <h4>Sales Cycle</h4>
+                                <p><strong>45 to 28 days</strong> average sales cycle reduction</p>
+                            </div>
+                            
+                            <div class="result-card">
+                                <h4>Customer Lifetime Value</h4>
+                                <p><strong>₹450,000 to ₹620,000</strong> average LTV increase</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="case-study-testimonial">
+                        <p>"The PPC campaign managed by TechbyHIT delivered exceptional ROI from day one. Their data-driven approach and continuous optimization reduced our cost per lead by 45% while increasing lead volume by 375%. The team's understanding of B2B marketing and their attention to detail made all the difference. We've scaled our sales team based on the consistent lead flow they've created."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">PS</div>
+                            <div class="author-info">
+                                <h4>Priya Sharma</h4>
+                                <p>Marketing Director, TechSaaS Inc.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="case-study-cta">
+                        <a href="contact.html?case=ppc-b2b" class="btn-primary">
+                            <span>Boost Your Lead Generation</span>
+                            <i class="fas fa-bullseye"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Case Study 3: Social Media -->
+            <div class="case-study-card" id="project3" data-category="smm" data-aos="fade-up">
+                <div class="case-study-header">
+                    <div class="case-study-category">Social Media Marketing</div>
+                    <h2 class="case-study-title">Brand Awareness Campaign: 500% Engagement Increase</h2>
+                    <p class="case-study-client">Client: HealthPlus Wellness | Industry: Healthcare & Wellness</p>
+                    
+                    <div class="case-study-summary">
+                        <div class="summary-item">
+                            <div class="summary-value">500%</div>
+                            <div class="summary-label">Engagement Increase</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-value">300%</div>
+                            <div class="summary-label">Followers Growth</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-value">+200</div>
+                            <div class="summary-label">Monthly Leads</div>
+                        </div>
+                        <div class="summary-item">
+                            <div class="summary-value">8 months</div>
+                            <div class="summary-label">Project Duration</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="case-study-content">
+                    <!-- Similar structure as previous case studies -->
+                    <div class="content-section">
+                        <h3 class="section-title">Client Overview</h3>
+                        <p>HealthPlus Wellness is a chain of wellness centers offering yoga, meditation, and holistic health services. They wanted to establish themselves as thought leaders in the wellness space and attract new customers through social media.</p>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">The Challenge</h3>
+                        <ul class="challenge-list">
+                            <li>Low social media presence across platforms</li>
+                            <li>Inconsistent posting schedule and content quality</li>
+                            <li>Minimal engagement with existing followers</li>
+                            <li>No clear brand voice or content strategy</li>
+                            <li>Difficulty converting followers into customers</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">Our Strategy</h3>
+                        <ul class="strategy-list">
+                            <li><strong>Platform Selection:</strong> Focused on Instagram and Facebook for visual content, LinkedIn for B2B</li>
+                            <li><strong>Content Calendar:</strong> Developed weekly themes and posting schedule</li>
+                            <li><strong>Educational Content:</strong> Created wellness tips, expert interviews, and how-to guides</li>
+                            <li><strong>Community Building:</strong> Engaged with followers through comments and messages</li>
+                            <li><strong>Influencer Collaborations:</strong> Partnered with wellness influencers for reach</li>
+                            <li><strong>Lead Generation:</strong> Implemented lead magnets and call-to-action strategies</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="content-section">
+                        <h3 class="section-title">Measurable Results</h3>
+                        <div class="results-grid">
+                            <div class="result-card">
+                                <h4>Instagram Followers</h4>
+                                <p><strong>1,200 to 5,800</strong> (383% growth)</p>
+                            </div>
+                            
+                            <div class="result-card">
+                                <h4>Engagement Rate</h4>
+                                <p><strong>1.2% to 6.8%</strong> average engagement rate</p>
+                            </div>
+                            
+                            <div class="result-card">
+                                <h4>Website Referrals</h4>
+                                <p><strong>150 to 850</strong> monthly visitors from social media</p>
+                            </div>
+                            
+                            <div class="result-card">
+                                <h4>Class Bookings</h4>
+                                <p><strong>35% of bookings</strong> now come from social media channels</p>
+                            </div>
+                            
+                            <div class="result-card">
+                                <h4>Content Reach</h4>
+                                <p><strong>250,000+</strong> monthly content impressions</p>
+                            </div>
+                            
+                            <div class="result-card">
+                                <h4>Brand Mentions</h4>
+                                <p><strong>450% increase</strong> in organic brand mentions</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="case-study-testimonial">
+                        <p>"TechbyHIT completely transformed our social media presence. From barely having any engagement to becoming a recognized voice in the wellness community, their strategy delivered incredible results. The team understood our brand values and created content that truly resonated with our audience. We've seen a direct impact on our business with increased class bookings and brand recognition."</p>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">SD</div>
+                            <div class="author-info">
+                                <h4>Dr. Shalini Desai</h4>
+                                <p>Founder, HealthPlus Wellness</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="case-study-cta">
+                        <a href="contact.html?case=smm-wellness" class="btn-primary">
+                            <span>Transform Your Social Media Presence</span>
+                            <i class="fas fa-hashtag"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- More Case Studies CTA -->
+    <section class="cta-section bg-light">
+        <div class="container">
+            <div class="cta-content" data-aos="zoom-in">
+                <h2 class="cta-title">Want to See More Case Studies?</h2>
+                <p class="cta-description">
+                    We have numerous success stories across various industries. Contact us to see case studies relevant to your business.
+                </p>
+                <div class="cta-buttons">
+                    <a href="contact.html#consultation" class="btn-primary btn-large">
+                        <span>Request Relevant Case Studies</span>
+                        <i class="fas fa-folder-open"></i>
+                    </a>
+                    <a href="portfolio.html" class="btn-secondary btn-large">
+                        <span>View All Projects</span>
+                        <i class="fas fa-briefcase"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+      <div class="floating-buttons middle-bottom">
+    <!-- Instagram Button -->
+    <a href="https://instagram.com/techbyhit" target="_blank" class="floating-btn instagram-btn" aria-label="Follow us on Instagram">
+        <svg class="instagram-icon" viewBox="0 0 24 24" width="24" height="24">
+            <path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+        </svg>
+        <span class="btn-tooltip">Follow us on Instagram</span>
+    </a>
+    
+    <!-- Email Button -->
+    <a href="mailto:contact@techbyhit.com" class="floating-btn email-btn" aria-label="Email us at contact@techbyhit.com">
+        <svg class="email-icon" viewBox="0 0 24 24" width="24" height="24">
+            <path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+        <span class="btn-tooltip">contact@techbyhit.com</span>
+    </a>
+</div>
+
+     <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Company Info -->
+                <div class="footer-column">
+                       <a href="index.html" class="footer-logo">
+                         <span class="logo-image-wrapper">
+        <img src="IMG_6817.PNG" alt="TechbyHIT Logo" class="logo-img">
+    </span>
+    <span class="logo-text-container">
+        <span class="logo-text">Techby<span class="logo-highlight">HIT</span></span>
+        <span class="logo-tagline">High Impact Team(Digital Marketing)</span>
+    </span>
+                        
+                    </a>
+                    <p class="footer-description">
+                        We are a premier digital marketing agency specializing in data-driven 
+                        strategies that deliver measurable results for businesses worldwide.
+                    </p>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:+917719606181">+91 7719606181</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:contact@techbyhit.com">contact@techbyhit.com</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>India - Serving Clients Globally</span>
+                        </div>
+                    </div>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-column">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">All Services</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="case-studies.html">Case Studies</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services Links -->
+                <div class="footer-column">
+                    <h3 class="footer-title">Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="services.html#seo">SEO Services</a></li>
+                        <li><a href="services.html#ppc">PPC Advertising</a></li>
+                        <li><a href="services.html#smm">Social Media Marketing</a></li>
+                        <li><a href="services.html#content">Content Marketing</a></li>
+                        <li><a href="services.html#email">Email Marketing</a></li>
+                        <li><a href="services.html#web">Web Development</a></li>
+                        <li><a href="services.html#automation">Marketing Automation</a></li>
+                        <li><a href="services.html#analytics">Analytics & Reporting</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="footer-column">
+                    <h3 class="footer-title">Stay Updated</h3>
+                    <p class="footer-newsletter-text">
+                        Subscribe to our newsletter for the latest digital marketing tips, 
+                        industry insights, and exclusive offers.
+                    </p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <div class="input-group">
+                            <input type="email" placeholder="Your email address" required>
+                            <button type="submit">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <p class="newsletter-note">
+                            <i class="fas fa-lock"></i>
+                            We respect your privacy. Unsubscribe at any time.
+                        </p>
+                    </form>
+                    <div class="footer-badges">
+                        <div class="badge">Google Partner</div>
+                        <div class="badge">Meta Certified</div>
+                        <div class="badge">ISO Certified</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p class="copyright">
+                        © <span id="currentYear"></span> TechbyHIT Digital Marketing Agency. All rights reserved.
+                    </p>
+                    <div class="footer-bottom-links">
+                        <a href="terms.html">Terms of Service</a>
+                        <a href="privacy.html">Privacy Policy</a>
+                        <a href="sitemap.html">Sitemap</a>
+                        <a href="admin-login.html">Admin Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Filter functionality
+        const filterTabs = document.querySelectorAll('.filter-tab');
+        const caseStudies = document.querySelectorAll('.case-study-card');
+        
+        filterTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Update active tab
+                filterTabs.forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Get filter value
+                const filterValue = this.getAttribute('data-filter');
+                
+                // Filter case studies
+                caseStudies.forEach(study => {
+                    if (filterValue === 'all') {
+                        study.style.display = 'block';
+                    } else {
+                        const categories = study.getAttribute('data-category');
+                        if (categories.includes(filterValue)) {
+                            study.style.display = 'block';
+                        } else {
+                            study.style.display = 'none';
+                        }
+                    }
+                    
+                    // Add animation
+                    if (study.style.display === 'block') {
+                        study.style.animation = 'fadeIn 0.5s ease';
+                    }
+                });
+            });
+        });
+
+        // Smooth scroll to case study from URL hash
+        if (window.location.hash) {
+            const target = document.querySelector(window.location.hash);
+            if (target) {
+                setTimeout(() => {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }, 500);
+            }
+        }
+    </script>
+</body>
+</html>

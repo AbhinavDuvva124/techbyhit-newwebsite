@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Portfolio | TechbyHIT - Digital Marketing Projects</title>
+    <meta name="description" content="View our portfolio of successful digital marketing projects across SEO, PPC, Social Media, and Web Design.">
+    
+    <!-- Same head content as index.html -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/x-icon" href="IMG_6817.PNG">
+    <style>
+        /* Portfolio specific styles */
+        .portfolio-hero {
+            background: linear-gradient(135deg, #0F1B37 0%, #1A2B4D 100%);
+            color: white;
+            padding: 8rem 0 4rem;
+            text-align: center;
+        }
+        
+        .portfolio-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .portfolio-filter {
+            background-color: var(--light-color);
+            padding: 2rem 0;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            background-color: white;
+            border: 2px solid #E9ECEF;
+            border-radius: var(--radius-md);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .portfolio-grid-detailed {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .portfolio-item-detailed {
+            background-color: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-medium);
+        }
+        
+        .portfolio-item-detailed:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .portfolio-image-detailed {
+            height: 250px;
+            background-color: #0F1B37;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .portfolio-overlay-detailed {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(15, 27, 55, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity var(--transition-medium);
+            padding: 2rem;
+        }
+        
+        .portfolio-item-detailed:hover .portfolio-overlay-detailed {
+            opacity: 1;
+        }
+        
+        .portfolio-results {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .result-item {
+            text-align: center;
+            color: white;
+        }
+        
+        .result-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            line-height: 1;
+        }
+        
+        .result-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 0.25rem;
+        }
+        
+        .portfolio-content-detailed {
+            padding: 1.5rem;
+        }
+        
+        .portfolio-category-detailed {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+        
+        .portfolio-title-detailed {
+            font-size: 1.25rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .portfolio-description-detailed {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .portfolio-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tech-tag {
+            background-color: var(--light-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            color: var(--text-color);
+        }
+        
+        .portfolio-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .btn-view {
+            flex: 1;
+            text-align: center;
+            padding: 0.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background-color var(--transition-fast);
+        }
+        
+        .btn-view:hover {
+            background-color: var(--accent-color);
+        }
+        
+        .client-testimonial {
+            background-color: var(--light-color);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            margin-top: 1rem;
+            font-style: italic;
+        }
+        
+        .client-name {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-top: 1rem;
+        }
+        
+        /* Industry showcase */
+        .industry-showcase {
+            background-color: white;
+            padding: 4rem 0;
+        }
+        
+        .industries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .industry-card {
+            background-color: var(--light-color);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            text-align: center;
+            transition: all var(--transition-medium);
+        }
+        
+        .industry-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .industry-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .industry-count {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-top: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .portfolio-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .portfolio-grid-detailed {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+      <header class="header" id="header">
+        <div class="container">
+            <nav class="navbar">
+                  <a href="index.html" class="logo">
+    <span class="logo-image-wrapper">
+        <img src="IMG_6817.PNG" alt="TechbyHIT Logo" class="logo-img">
+    </span>
+    <span class="logo-text-container">
+        <span class="logo-text">Techby<span class="logo-highlight">HIT</span></span>
+        <span class="logo-tagline">High Impact Team(Digital Marketing)</span>
+    </span>
+</a>
+           
+                <!-- Desktop Navigation -->
+                <ul class="nav-menu">
+                    <li class="nav-item active"><a href="index.html">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a href="services.html" class="dropdown-toggle">Services <i class="fas fa-chevron-down"></i></a>
+                        <div class="dropdown-menu mega-menu">
+                            <div class="mega-menu-content">
+                                <!-- Core Services -->
+                                <div class="mega-column">
+                                    <h4>Core Services</h4>
+                                    <a href="services.html#seo">SEO Services</a>
+                                    <a href="services.html#smm">Social Media Marketing</a>
+                                    <a href="services.html#ppc">PPC Advertising</a>
+                                    <a href="services.html#content">Content Marketing</a>
+                                    <a href="services.html#email">Email Marketing</a>
+                                    <a href="services.html#web">Web Development</a>
+                                </div>
+                                <!-- Advanced Services -->
+                                <div class="mega-column">
+                                    <h4>Advanced Services</h4>
+                                    <a href="services.html#branding">Branding & Creative</a>
+                                    <a href="services.html#automation">Marketing Automation</a>
+                                    <a href="services.html#video">Video Marketing</a>
+                                    <a href="services.html#influencer">Influencer Marketing</a>
+                                    <a href="services.html#orm">Online Reputation Management</a>
+                                    <a href="services.html#affiliate">Affiliate Marketing</a>
+                                </div>
+                                <!-- Analytics Services -->
+                                <div class="mega-column">
+                                    <h4>Analytics & Data</h4>
+                                    <a href="services.html#analytics">Marketing Analytics</a>
+                                    <a href="services.html#leads">Lead Generation</a>
+                                    <a href="services.html#consulting">Strategy Consulting</a>
+                                    <a href="services.html#cro">Conversion Rate Optimization</a>
+                                    <a href="services.html#ecommerce">E-commerce Marketing</a>
+                                    <a href="services.html#local">Local SEO</a>
+                                </div>
+                                <!-- Service Packages -->
+                                <div class="mega-column highlight">
+                                    <h4>Service Packages</h4>
+                                    <a href="services.html#starter">Starter Package</a>
+                                    <a href="services.html#growth">Growth Package</a>
+                                    <a href="services.html#enterprise">Enterprise Solution</a>
+                                    <a href="services.html#custom" class="cta-link">Custom Strategy <i class="fas fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item"><a href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a href="case-studies.html">Case Studies</a></li>
+                    <li class="nav-item"><a href="about.html">About Us</a></li>
+                    <li class="nav-item"><a href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a href="blog.html">Blog</a></li>
+                    <li class="nav-item cta-nav"><a href="contact.html#consultation" class="btn-nav">Get Free Audit</a></li>
+                </ul>
+
+                <!-- Mobile Menu Toggle -->
+                <div class="hamburger" id="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+                <!-- Admin Portal Button in Header -->
+<div class="admin-portal">
+    <!-- Admin Login/Logout Button -->
+    <button id="adminPortalBtn" class="admin-portal-btn">
+        <i class="fas fa-user-shield"></i>
+        <span id="adminBtnText">Admin Login</span>
+    </button>
+    
+    <!-- Admin Mini Panel (Dropdown) -->
+    <div id="adminMiniPanel" class="admin-mini-panel">
+        <div class="admin-mini-header">
+            <h4><i class="fas fa-tachometer-alt"></i> Admin Portal</h4>
+            <button class="admin-mini-close">&times;</button>
+        </div>
+        
+        <div class="admin-mini-content">
+            <!-- Quick Stats -->
+            <div class="admin-quick-stats">
+                <div class="mini-stat">
+                    <i class="fas fa-chart-line"></i>
+                    <div>
+                        <strong>245</strong>
+                        <small>Leads Today</small>
+                    </div>
+                </div>
+                <div class="mini-stat">
+                    <i class="fas fa-rupee-sign"></i>
+                    <div>
+                        <strong>₹2.4M</strong>
+                        <small>Revenue</small>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Links -->
+            <div class="admin-quick-links">
+                <a href="admin-dashboard.html" class="mini-link">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-dashboard.html#posts" class="mini-link">
+                    <i class="fas fa-newspaper"></i>
+                    <span>Manage Content</span>
+                </a>
+                <a href="admin-dashboard.html#clients" class="mini-link">
+                    <i class="fas fa-users"></i>
+                    <span>Clients</span>
+                </a>
+                <a href="admin-dashboard.html#analytics" class="mini-link">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics</span>
+                </a>
+            </div>
+            
+            <!-- System Status -->
+            <div class="admin-system-status">
+                <div class="status-item">
+                    <span>Server Status</span>
+                    <span class="status-indicator online"></span>
+                </div>
+                <div class="status-item">
+                    <span>Last Backup</span>
+                    <span class="status-time">Today 02:00 AM</span>
+                </div>
+            </div>
+            
+            <!-- Admin Actions -->
+            <div class="admin-mini-actions">
+                <button id="fullDashboardBtn" class="btn-admin-full">
+                    <i class="fas fa-external-link-alt"></i> Full Dashboard
+                </button>
+                <button id="logoutBtn" class="btn-admin-logout" style="display: none;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+                
+            </nav>
+        </div>
+    </header>
+
+    <!-- Portfolio Hero -->
+    <section class="portfolio-hero">
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up">
+                <h1 class="hero-title">Our Digital Marketing Portfolio</h1>
+                <p class="hero-description">
+                    Discover how we've helped <span class="highlight">200+ clients</span> achieve exceptional results through 
+                    data-driven digital marketing strategies across diverse industries.
+                </p>
+                
+                <div class="portfolio-stats" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-box">
+                        <div class="stat-number" data-count="200">0</div>
+                        <div class="stat-label">Projects Completed</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" data-count="45">0</div>
+                        <div class="stat-label">Industries Served</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" data-count="320">0</div>
+                        <div class="stat-label">Avg. Traffic Increase</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number" data-count="225">0</div>
+                        <div class="stat-label">Avg. ROI Increase</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Filter -->
+    <section class="portfolio-filter">
+        <div class="container">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="seo">SEO</button>
+                <button class="filter-btn" data-filter="ppc">PPC</button>
+                <button class="filter-btn" data-filter="smm">Social Media</button>
+                <button class="filter-btn" data-filter="web">Web Design</button>
+                <button class="filter-btn" data-filter="ecommerce">E-commerce</button>
+                <button class="filter-btn" data-filter="branding">Branding</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Grid -->
+    <section class="portfolio-detailed">
+        <div class="container">
+            <div class="portfolio-grid-detailed">
+                <!-- Project 1: E-commerce SEO -->
+                <div class="portfolio-item-detailed" data-category="seo ecommerce" data-aos="fade-up">
+                    <div class="portfolio-image-detailed">
+                        <div class="portfolio-overlay-detailed">
+                            <div class="portfolio-results">
+                                <div class="result-item">
+                                    <div class="result-value">+320%</div>
+                                    <div class="result-label">Organic Traffic</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-value">+187%</div>
+                                    <div class="result-label">Sales Increase</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-value">45%</div>
+                                    <div class="result-label">Lower CPA</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-value">12 months</div>
+                                    <div class="result-label">Project Duration</div>
+                                </div>
+                            </div>
+                            <p class="client-testimonial">
+                                "TechbyHIT transformed our online store. The SEO strategy delivered exceptional results."
+                            </p>
+                            <div class="client-name">- Rajesh Kumar, CEO</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-content-detailed">
+                        <div class="portfolio-category-detailed">SEO & E-commerce</div>
+                        <h3 class="portfolio-title-detailed">E-commerce SEO Transformation</h3>
+                        <p class="portfolio-description-detailed">
+                            Complete SEO overhaul for an online fashion retailer. Implemented technical SEO fixes, 
+                            content optimization, and link building strategy resulting in 320% traffic increase.
+                        </p>
+                        <div class="portfolio-tech">
+                            <span class="tech-tag">Technical SEO</span>
+                            <span class="tech-tag">Content Strategy</span>
+                            <span class="tech-tag">Link Building</span>
+                            <span class="tech-tag">E-commerce SEO</span>
+                        </div>
+                        <div class="portfolio-actions">
+                            <a href="case-studies.html#project1" class="btn-view">View Case Study</a>
+                            <a href="contact.html?project=similar" class="btn-view">Request Similar Results</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: B2B PPC -->
+                <div class="portfolio-item-detailed" data-category="ppc" data-aos="fade-up" data-aos-delay="100">
+                    <div class="portfolio-image-detailed">
+                        <div class="portfolio-overlay-detailed">
+                            <div class="portfolio-results">
+                                <div class="result-item">
+                                    <div class="result-value">225%</div>
+                                    <div class="result-label">ROI Increase</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-value">45%</div>
+                                    <div class="result-label">Lower CPA</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-value">+300</div>
+                                    <div class="result-label">Qualified Leads</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-value">6 months</div>
+                                    <div class="result-label">Project Duration</div>
+                                </div>
+                            </div>
+                            <p class="client-testimonial">
+                                "The PPC campaign delivered exceptional ROI. Their data-driven approach is outstanding."
+                            </p>
+                            <div class="client-name">- Priya Sharma, Marketing Director</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-content-detailed">
+                        <div class="portfolio-category-detailed">PPC Advertising</div>
+                        <h3 class="portfolio-title-detailed">B2B SaaS Lead Generation</h3>
+                        <p class="portfolio-description-detailed">
+                            Strategic PPC campaign for a SaaS company targeting enterprise clients. Implemented 
+                            account-based marketing and conversion optimization strategies.
+                        </p>
+                        <div class="portfolio-tech">
+                            <span class="tech-tag">Google Ads</span>
+                            <span class="tech-tag">LinkedIn Ads</span>
+                            <span class="tech-tag">Conversion Optimization</span>
+                            <span class="tech-tag">Lead Nurturing</span>
+                        </div>
+                        <div class="portfolio-actions">
+                            <a href="case-studies.html#project2" class="btn-view">View Case Study</a>
+                            <a href="contact.html?project=similar" class="btn-view">Request Similar Results</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Social Media -->
+                <div class="portfolio-item-detailed" data-category="smm" data-aos="fade-up" data-aos-delay="200">
+                    <div class="portfolio-image-detailed">
+                        <div class="portfolio-overlay-detailed">
+                            <div class="portfolio-results">
+                                <div class="result-item">
+                                    <div class="result-value">500%</div>
+                                    <div class="result-label">Engagement Increase</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-value">+300%</div>
+                                    <div class="result-label">Followers Growth</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-value">+200</div>
+                                    <div class="result-label">Monthly Leads</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-value">8 months</div>
+                                    <div class="result-label">Project Duration</div>
+                                </div>
+                            </div>
+                            <p class="client-testimonial">
+                                "Social media presence completely transformed. Engagement skyrocketed!"
+                            </p>
+                            <div class="client-name">- Amit Patel, Founder</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-content-detailed">
+                        <div class="portfolio-category-detailed">Social Media Marketing</div>
+                        <h3 class="portfolio-title-detailed">Lifestyle Brand Awareness</h3>
+                        <p class="portfolio-description-detailed">
+                            Comprehensive social media strategy for a lifestyle brand. Created engaging content, 
+                            influencer collaborations, and community management across multiple platforms.
+                        </p>
+                        <div class="portfolio-tech">
+                            <span class="tech-tag">Instagram</span>
+                            <span class="tech-tag">Facebook</span>
+                            <span class="tech-tag">Influencer Marketing</span>
+                            <span class="tech-tag">Content Creation</span>
+                        </div>
+                        <div class="portfolio-actions">
+                            <a href="case-studies.html#project3" class="btn-view">View Case Study</a>
+                            <a href="contact.html?project=similar" class="btn-view">Request Similar Results</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4: Web Design -->
+                <div class="portfolio-item-detailed" data-category="web" data-aos="fade-up">
+                    <div class="portfolio-image-detailed">
+                        <div class="portfolio-overlay-detailed">
+                            <div class="portfolio-results">
+                                <div class="result-item">
+                                    <div class="result-value">+150%</div>
+                                    <div class="result-label">Conversion Rate</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-value">65%</div>
+                                    <div class="result-label">Faster Load Time</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-value">100%</div>
+                                    <div class="result-label">Mobile Responsive</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-value">3 months</div>
+                                    <div class="result-label">Project Duration</div>
+                                </div>
+                            </div>
+                            <p class="client-testimonial">
+                                "The new website exceeded expectations. User experience is exceptional."
+                            </p>
+                            <div class="client-name">- Sanjay Verma, Operations Head</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-content-detailed">
+                        <div class="portfolio-category-detailed">Web Design & Development</div>
+                        <h3 class="portfolio-title-detailed">Corporate Website Redesign</h3>
+                        <p class="portfolio-description-detailed">
+                            Complete website redesign for a manufacturing company. Focused on user experience, 
+                            mobile responsiveness, and conversion rate optimization.
+                        </p>
+                        <div class="portfolio-tech">
+                            <span class="tech-tag">UI/UX Design</span>
+                            <span class="tech-tag">Responsive Development</span>
+                            <span class="tech-tag">WordPress</span>
+                            <span class="tech-tag">Performance Optimization</span>
+                        </div>
+                        <div class="portfolio-actions">
+                            <a href="case-studies.html#project4" class="btn-view">View Case Study</a>
+                            <a href="contact.html?project=similar" class="btn-view">Request Similar Results</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 5: E-commerce -->
+                <div class="portfolio-item-detailed" data-category="ecommerce web" data-aos="fade-up" data-aos-delay="100">
+                    <div class="portfolio-image-detailed">
+                        <div class="portfolio-overlay-detailed">
+                            <div class="portfolio-results">
+                                <div class="result-item">
+                                    <div class="result-value">+400%</div>
+                                    <div class="result-label">Online Sales</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-value">-30%</div>
+                                    <div class="result-label">Cart Abandonment</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-value">+250%</div>
+                                    <div class="result-label">Mobile Orders</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-value">4 months</div>
+                                    <div class="result-label">Project Duration</div>
+                                </div>
+                            </div>
+                            <p class="client-testimonial">
+                                "E-commerce platform revolutionized our business. Sales have quadrupled!"
+                            </p>
+                            <div class="client-name">- Neha Singh, E-commerce Manager</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-content-detailed">
+                        <div class="portfolio-category-detailed">E-commerce Development</div>
+                        <h3 class="portfolio-title-detailed">Online Store Development</h3>
+                        <p class="portfolio-description-detailed">
+                            Custom e-commerce solution with advanced features including inventory management, 
+                            payment gateway integration, and mobile shopping optimization.
+                        </p>
+                        <div class="portfolio-tech">
+                            <span class="tech-tag">WooCommerce</span>
+                            <span class="tech-tag">Payment Gateway</span>
+                            <span class="tech-tag">Inventory Management</span>
+                            <span class="tech-tag">Mobile Commerce</span>
+                        </div>
+                        <div class="portfolio-actions">
+                            <a href="case-studies.html#project5" class="btn-view">View Case Study</a>
+                            <a href="contact.html?project=similar" class="btn-view">Request Similar Results</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 6: Branding -->
+                <div class="portfolio-item-detailed" data-category="branding" data-aos="fade-up" data-aos-delay="200">
+                    <div class="portfolio-image-detailed">
+                        <div class="portfolio-overlay-detailed">
+                            <div class="portfolio-results">
+                                <div class="result-item">
+                                    <div class="result-value">+80%</div>
+                                    <div class="result-label">Brand Recognition</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-value">+60%</div>
+                                    <div class="result-label">Customer Loyalty</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-value">+45%</div>
+                                    <div class="result-label">Market Share</div>
+                                </div>
+                                <div class="result-item">
+                                    <div class="result-value">6 months</div>
+                                    <div class="result-label">Project Duration</div>
+                                </div>
+                            </div>
+                            <p class="client-testimonial">
+                                "The rebranding positioned us as industry leaders. Exceptional work!"
+                            </p>
+                            <div class="client-name">- Vikram Mehta, Brand Director</div>
+                        </div>
+                    </div>
+                    <div class="portfolio-content-detailed">
+                        <div class="portfolio-category-detailed">Branding & Identity</div>
+                        <h3 class="portfolio-title-detailed">Corporate Rebranding</h3>
+                        <p class="portfolio-description-detailed">
+                            Complete brand identity overhaul including logo redesign, brand guidelines, 
+                            marketing collateral, and digital presence alignment.
+                        </p>
+                        <div class="portfolio-tech">
+                            <span class="tech-tag">Logo Design</span>
+                            <span class="tech-tag">Brand Guidelines</span>
+                            <span class="tech-tag">Marketing Collateral</span>
+                            <span class="tech-tag">Brand Strategy</span>
+                        </div>
+                        <div class="portfolio-actions">
+                            <a href="case-studies.html#project6" class="btn-view">View Case Study</a>
+                            <a href="contact.html?project=similar" class="btn-view">Request Similar Results</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industry Showcase -->
+    <section class="industry-showcase bg-light">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title">Industries We Serve</h2>
+                <p class="section-description">
+                    We have successfully delivered digital marketing solutions across diverse industries
+                </p>
+            </div>
+            
+            <div class="industries-grid">
+                <div class="industry-card" data-aos="fade-up">
+                    <div class="industry-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3>E-commerce & Retail</h3>
+                    <p>Driving online sales and customer engagement</p>
+                    <div class="industry-count">45 Projects</div>
+                </div>
+                
+                <div class="industry-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="industry-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Technology & SaaS</h3>
+                    <p>B2B lead generation and product marketing</p>
+                    <div class="industry-count">38 Projects</div>
+                </div>
+                
+                <div class="industry-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="industry-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3>Healthcare</h3>
+                    <p>Patient acquisition and medical branding</p>
+                    <div class="industry-count">32 Projects</div>
+                </div>
+                
+                <div class="industry-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="industry-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Education</h3>
+                    <p>Student enrollment and course promotion</p>
+                    <div class="industry-count">28 Projects</div>
+                </div>
+                
+                <div class="industry-card" data-aos="fade-up">
+                    <div class="industry-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Real Estate</h3>
+                    <p>Property marketing and lead generation</p>
+                    <div class="industry-count">25 Projects</div>
+                </div>
+                
+                <div class="industry-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="industry-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Food & Beverage</h3>
+                    <p>Restaurant marketing and delivery services</p>
+                    <div class="industry-count">22 Projects</div>
+                </div>
+                
+                <div class="industry-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="industry-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Automotive</h3>
+                    <p>Dealer marketing and vehicle promotion</p>
+                    <div class="industry-count">18 Projects</div>
+                </div>
+                
+                <div class="industry-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="industry-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Professional Services</h3>
+                    <p>Legal, consulting, and financial services</p>
+                    <div class="industry-count">15 Projects</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content" data-aos="zoom-in">
+                <h2 class="cta-title">Ready to See Your Project Here?</h2>
+                <p class="cta-description">
+                    Let's discuss how we can help you achieve similar success with your digital marketing.
+                </p>
+                <div class="cta-buttons">
+                    <a href="contact.html#consultation" class="btn-primary btn-large">
+                        <span>Start Your Project</span>
+                        <i class="fas fa-rocket"></i>
+                    </a>
+                    <a href="tel:+917719606181" class="btn-secondary btn-large">
+                        <span>Call: +91 7719606181</span>
+                        <i class="fas fa-phone"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <a href="https://wa.me/917719606181?text=Hi%20TechbyHIT%20Team,%20I%20want%20to%20discuss%20a%20project" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+      <div class="floating-buttons middle-bottom">
+    <!-- Instagram Button -->
+    <a href="https://instagram.com/techbyhit" target="_blank" class="floating-btn instagram-btn" aria-label="Follow us on Instagram">
+        <svg class="instagram-icon" viewBox="0 0 24 24" width="24" height="24">
+            <path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+        </svg>
+        <span class="btn-tooltip">Follow us on Instagram</span>
+    </a>
+    
+    <!-- Email Button -->
+    <a href="mailto:contact@techbyhit.com" class="floating-btn email-btn" aria-label="Email us at contact@techbyhit.com">
+        <svg class="email-icon" viewBox="0 0 24 24" width="24" height="24">
+            <path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+        </svg>
+        <span class="btn-tooltip">contact@techbyhit.com</span>
+    </a>
+</div>
+
+     <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Company Info -->
+                <div class="footer-column">
+                       <a href="index.html" class="footer-logo">
+                         <span class="logo-image-wrapper">
+        <img src="IMG_6817.PNG" alt="TechbyHIT Logo" class="logo-img">
+    </span>
+    <span class="logo-text-container">
+        <span class="logo-text">Techby<span class="logo-highlight">HIT</span></span>
+        <span class="logo-tagline">High Impact Team(Digital Marketing)</span>
+    </span>
+                        
+                    </a>
+                    <p class="footer-description">
+                        We are a premier digital marketing agency specializing in data-driven 
+                        strategies that deliver measurable results for businesses worldwide.
+                    </p>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:+917719606181">+91 7719606181</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <a href="mailto:contact@techbyhit.com">contact@techbyhit.com</a>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>India - Serving Clients Globally</span>
+                        </div>
+                    </div>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-column">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">All Services</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="case-studies.html">Case Studies</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services Links -->
+                <div class="footer-column">
+                    <h3 class="footer-title">Our Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="services.html#seo">SEO Services</a></li>
+                        <li><a href="services.html#ppc">PPC Advertising</a></li>
+                        <li><a href="services.html#smm">Social Media Marketing</a></li>
+                        <li><a href="services.html#content">Content Marketing</a></li>
+                        <li><a href="services.html#email">Email Marketing</a></li>
+                        <li><a href="services.html#web">Web Development</a></li>
+                        <li><a href="services.html#automation">Marketing Automation</a></li>
+                        <li><a href="services.html#analytics">Analytics & Reporting</a></li>
+                    </ul>
+                </div>
+
+                <!-- Newsletter -->
+                <div class="footer-column">
+                    <h3 class="footer-title">Stay Updated</h3>
+                    <p class="footer-newsletter-text">
+                        Subscribe to our newsletter for the latest digital marketing tips, 
+                        industry insights, and exclusive offers.
+                    </p>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <div class="input-group">
+                            <input type="email" placeholder="Your email address" required>
+                            <button type="submit">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <p class="newsletter-note">
+                            <i class="fas fa-lock"></i>
+                            We respect your privacy. Unsubscribe at any time.
+                        </p>
+                    </form>
+                    <div class="footer-badges">
+                        <div class="badge">Google Partner</div>
+                        <div class="badge">Meta Certified</div>
+                        <div class="badge">ISO Certified</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p class="copyright">
+                        © <span id="currentYear"></span> TechbyHIT Digital Marketing Agency. All rights reserved.
+                    </p>
+                    <div class="footer-bottom-links">
+                        <a href="terms.html">Terms of Service</a>
+                        <a href="privacy.html">Privacy Policy</a>
+                        <a href="sitemap.html">Sitemap</a>
+                        <a href="admin-login.html">Admin Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Portfolio Filter
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item-detailed');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Update active button
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Get filter value
+                const filterValue = this.getAttribute('data-filter');
+                
+                // Filter items
+                portfolioItems.forEach(item => {
+                    if (filterValue === 'all') {
+                        item.style.display = 'block';
+                    } else {
+                        const categories = item.getAttribute('data-category');
+                        if (categories.includes(filterValue)) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    }
+                    
+                    // Add animation
+                    if (item.style.display === 'block') {
+                        item.style.animation = 'fadeIn 0.5s ease';
+                    }
+                });
+            });
+        });
+
+        // Counter animation
+        const statNumbers = document.querySelectorAll('.stat-number');
+        statNumbers.forEach(stat => {
+            const target = parseInt(stat.getAttribute('data-count'));
+            let current = 0;
+            const increment = target / 50;
+            
+            const updateCounter = () => {
+                current += increment;
+                if (current < target) {
+                    stat.textContent = Math.floor(current);
+                    setTimeout(updateCounter, 50);
+                } else {
+                    stat.textContent = target;
+                }
+            };
+            
+            // Start counter when in view
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        updateCounter();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            observer.observe(stat);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | TechbyHIT</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.quilljs.com/1.3.6/quill.snow.css">
+    <link rel="icon" type="image/x-icon" href="IMG_6817.PNG">
+    <style>
+        /* === BASE STYLES === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #F8F9FA;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+        }
+
+        /* === ADMIN DASHBOARD LAYOUT === */
+        .admin-dashboard {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* === SIDEBAR === */
+        .admin-sidebar {
+            background: linear-gradient(180deg, #0F1B37 0%, #1A2B4D 100%);
+            color: white;
+            padding: 2rem 0;
+            width: 250px;
+            min-height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: 0 1.5rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.25rem;
+        }
+
+        .logo-highlight {
+            color: #FF6B35;
+        }
+
+        .logo-tagline {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 1rem 0;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.25rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-left: 4px solid #FF6B35;
+        }
+
+        .sidebar-menu i {
+            width: 20px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .sidebar-footer {
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: auto;
+            text-align: center;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: #0F1B37;
+        }
+
+        /* === MAIN CONTENT === */
+        .admin-main {
+            margin-left: 250px;
+            padding: 2rem;
+            min-height: 100vh;
+            width: calc(100% - 250px);
+            transition: all 0.3s ease;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #E9ECEF;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .admin-title h1 {
+            font-size: 1.8rem;
+            color: #0F1B37;
+            margin-bottom: 0.5rem;
+        }
+
+        .admin-title p {
+            color: #6C757D;
+            font-size: 0.95rem;
+        }
+
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #00AEEF, #007BFF);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #0F1B37;
+            font-size: 0.95rem;
+        }
+
+        .user-role {
+            font-size: 0.8rem;
+            color: #6C757D;
+        }
+
+        /* === ADMIN SECTIONS === */
+        .admin-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* === COMMON COMPONENTS === */
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #E9ECEF;
+        }
+
+        .card-header h3 {
+            font-size: 1.3rem;
+            color: #0F1B37;
+            margin: 0;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* === BUTTONS === */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00AEEF, #007BFF);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 174, 239, 0.2);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28A745, #20C997);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #DC3545, #C92A2A);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #6C757D;
+            color: white;
+        }
+
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F8F9FA;
+            border: 1px solid #E9ECEF;
+            color: #6C757D;
+        }
+
+        .btn-icon:hover {
+            background: white;
+            color: #0F1B37;
+            border-color: #0F1B37;
+        }
+
+        /* === FORMS === */
+        .admin-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #0F1B37;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #E9ECEF;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-family: 'Open Sans', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #00AEEF;
+            box-shadow: 0 0 0 3px rgba(0, 174, 239, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* === TABLES === */
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 1rem;
+            background: #F8F9FA;
+            color: #0F1B37;
+            font-weight: 600;
+            border-bottom: 2px solid #E9ECEF;
+        }
+
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #E9ECEF;
+        }
+
+        .data-table tr:hover {
+            background: #F8F9FA;
+        }
+
+        /* === STATUS BADGES === */
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #D4EDDA;
+            color: #155724;
+        }
+
+        .status-pending {
+            background: #FFF3CD;
+            color: #856404;
+        }
+
+        .status-completed {
+            background: #D1ECF1;
+            color: #0C5460;
+        }
+
+        .status-cancelled {
+            background: #F8D7DA;
+            color: #721C24;
+        }
+
+        /* === DASHBOARD STATS === */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid;
+        }
+
+        .stat-card.leads {
+            border-left-color: #00AEEF;
+        }
+
+        .stat-card.revenue {
+            border-left-color: #28A745;
+        }
+
+        .stat-card.projects {
+            border-left-color: #FF6B35;
+        }
+
+        .stat-card.clients {
+            border-left-color: #6F42C1;
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .stat-card.leads .stat-icon {
+            background: #00AEEF;
+        }
+
+        .stat-card.revenue .stat-icon {
+            background: #28A745;
+        }
+
+        .stat-card.projects .stat-icon {
+            background: #FF6B35;
+        }
+
+        .stat-card.clients .stat-icon {
+            background: #6F42C1;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0F1B37;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #6C757D;
+            margin-top: 0.25rem;
+        }
+
+        /* === CONTENT EDITOR === */
+        .editor-container {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .editor-toolbar {
+            background: #F8F9FA;
+            padding: 1rem;
+            border-bottom: 1px solid #E9ECEF;
+        }
+
+        .editor-content {
+            min-height: 300px;
+            padding: 1.5rem;
+        }
+
+        /* === ANALYTICS CHARTS === */
+        .chart-container {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-placeholder {
+            height: 300px;
+            background: #F8F9FA;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6C757D;
+        }
+
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 992px) {
+            .admin-sidebar {
+                transform: translateX(-100%);
+                position: fixed;
+                height: 100vh;
+                z-index: 1001;
+            }
+
+            .admin-sidebar.active {
+                transform: translateX(0);
+            }
+
+            .admin-main {
+                margin-left: 0;
+                width: 100%;
+                padding: 1rem;
+                padding-top: 70px;
+            }
+
+            .mobile-menu-toggle {
+                display: flex !important;
+                position: fixed;
+                top: 1rem;
+                left: 1rem;
+                z-index: 999;
+                background: #0F1B37;
+                color: white;
+                border: none;
+                padding: 0.5rem 1rem;
+                border-radius: 6px;
+                cursor: pointer;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .admin-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+                padding: 1rem;
+                margin-top: 20px;
+            }
+
+            .admin-user {
+                align-self: flex-end;
+                width: 100%;
+                justify-content: flex-end;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 1rem;
+            }
+
+            .data-table {
+                font-size: 0.8rem;
+            }
+
+            .data-table th,
+            .data-table td {
+                padding: 0.75rem 0.5rem;
+            }
+
+            .admin-form {
+                padding: 1.5rem;
+            }
+
+            /* Mobile backdrop for sidebar */
+            .sidebar-backdrop {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.5);
+                z-index: 1000;
+                display: none;
+            }
+
+            .sidebar-backdrop.active {
+                display: block;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .admin-main {
+                padding: 0.5rem;
+                padding-top: 60px;
+            }
+
+            .card {
+                padding: 1rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .stat-icon {
+                align-self: flex-end;
+            }
+
+            .card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .card-actions {
+                align-self: flex-end;
+            }
+        }
+
+        @media (min-width: 993px) {
+            .mobile-menu-toggle {
+                display: none !important;
+            }
+
+            .sidebar-backdrop {
+                display: none !important;
+            }
+        }
+
+        /* === UTILITY CLASSES === */
+        .mt-1 {
+            margin-top: 0.5rem;
+        }
+
+        .mt-2 {
+            margin-top: 1rem;
+        }
+
+        .mt-3 {
+            margin-top: 1.5rem;
+        }
+
+        .mt-4 {
+            margin-top: 2rem;
+        }
+
+        .mb-1 {
+            margin-bottom: 0.5rem;
+        }
+
+        .mb-2 {
+            margin-bottom: 1rem;
+        }
+
+        .mb-3 {
+            margin-bottom: 1.5rem;
+        }
+
+        .mb-4 {
+            margin-bottom: 2rem;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .d-none {
+            display: none !important;
+        }
+
+        .d-flex {
+            display: flex;
+        }
+
+        .d-block {
+            display: block !important;
+        }
+
+        .align-center {
+            align-items: center;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .gap-1 {
+            gap: 0.5rem;
+        }
+
+        .gap-2 {
+            gap: 1rem;
+        }
+
+        /* === MODAL STYLES === */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #E9ECEF;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            margin: 0;
+            color: #0F1B37;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #6C757D;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            padding: 1.5rem;
+            border-top: 1px solid #E9ECEF;
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        /* === NOTIFICATION STYLES === */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 9999;
+            color: white;
+            font-weight: 500;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: all 0.3s ease;
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .notification.success {
+            background: #28A745;
+        }
+
+        .notification.error {
+            background: #DC3545;
+        }
+
+        .notification.info {
+            background: #007BFF;
+        }
+
+        /* === LOADING SPINNER === */
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top-color: #007BFF;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i> Menu
+    </button>
+
+    <!-- Mobile Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="toggleMobileMenu()"></div>
+
+    <div class="admin-dashboard">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <span class="logo-text">Techby<span class="logo-highlight">HIT</span></span>
+                    <span class="logo-tagline">Admin Panel</span>
+                </div>
+                <p style="font-size: 0.8rem; color: rgba(255, 255, 255, 0.6); margin-top: 0.5rem;">
+                    Version 3.0.0 | <span id="currentUserRole">Loading...</span>
+                </p>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li><a href="#dashboard" class="active" data-section="dashboard"><i class="fas fa-tachometer-alt"></i>
+                        Dashboard</a></li>
+                <li><a href="#analytics" data-section="analytics"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                <li><a href="#projects" data-section="projects"><i class="fas fa-briefcase"></i> Projects</a></li>
+                <li><a href="#clients" data-section="clients"><i class="fas fa-users"></i> Clients</a></li>
+                <li><a href="#payments" data-section="payments"><i class="fas fa-credit-card"></i> Payments</a></li>
+                <li><a href="#content" data-section="content"><i class="fas fa-file-alt"></i> Content</a></li>
+                <li><a href="#settings" data-section="settings"><i class="fas fa-cogs"></i> Settings</a></li>
+                <li><a href="#users" data-section="users"><i class="fas fa-user-shield"></i> Users</a></li>
+                <li><a href="#messages" data-section="messages"><i class="fas fa-envelope"></i> Messages</a></li>
+                <li><a href="#calendar" data-section="calendar"><i class="fas fa-calendar"></i> Calendar</a></li>
+                <li><a href="#" onclick="showFeedbackModal(); return false;"><i class="fas fa-comment-dots"></i>
+                        Feedback</a></li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="#" id="logoutBtn" class="btn btn-secondary" style="width: 100%; justify-content: center;">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="admin-main">
+            <!-- Header -->
+            <header class="admin-header">
+                <div class="admin-title">
+                    <h1 id="sectionTitle">Dashboard Overview</h1>
+                    <p id="sectionDescription">Welcome back! Here's what's happening with your business today.</p>
+                </div>
+                <div class="admin-user">
+                    <div class="user-avatar" id="userAvatar">A</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">Admin User</div>
+                        <div class="user-role" id="userRoleDisplay">Super Administrator</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ===== DASHBOARD SECTION ===== -->
+            <section id="dashboard" class="admin-section active">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card leads">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value" id="totalLeads">0</div>
+                                <div class="stat-label">Total Leads</div>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-bullseye"></i>
+                            </div>
+                        </div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span id="leadsChange">Loading...</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card revenue">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value" id="totalRevenue">₹0</div>
+                                <div class="stat-label">Revenue</div>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-rupee-sign"></i>
+                            </div>
+                        </div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span id="revenueChange">Loading...</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card projects">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value" id="activeProjects">0</div>
+                                <div class="stat-label">Active Projects</div>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                        </div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span id="projectsChange">Loading...</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card clients">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value" id="activeClients">0</div>
+                                <div class="stat-label">Active Clients</div>
+                            </div>
+                            <div class="stat-icon">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                        </div>
+                        <div class="stat-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span id="clientsChange">Loading...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Projects -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Recent Projects</h3>
+                        <button class="btn btn-primary" onclick="showProjectForm()">
+                            <i class="fas fa-plus"></i> New Project
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Project Name</th>
+                                    <th>Client</th>
+                                    <th>Service</th>
+                                    <th>Status</th>
+                                    <th>Due Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="projectsTableBody">
+                                <!-- Projects will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== ANALYTICS SECTION ===== -->
+            <section id="analytics" class="admin-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Website Analytics</h3>
+                        <button class="btn btn-primary" onclick="exportAnalytics()">
+                            <i class="fas fa-download"></i> Export Data
+                        </button>
+                    </div>
+
+                    <div class="form-row mb-3">
+                        <div class="form-group">
+                            <label>Date Range</label>
+                            <select class="form-control" id="analyticsRange" onchange="loadAnalytics()">
+                                <option value="7">Last 7 days</option>
+                                <option value="30" selected>Last 30 days</option>
+                                <option value="90">Last 90 days</option>
+                                <option value="365">Last year</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Metric</label>
+                            <select class="form-control" id="analyticsMetric" onchange="loadAnalytics()">
+                                <option value="visitors">Visitors</option>
+                                <option value="pageviews">Page Views</option>
+                                <option value="conversions">Conversions</option>
+                                <option value="revenue">Revenue</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h4>Analytics Overview</h4>
+                        <div class="chart-placeholder" id="analyticsChart">
+                            <div class="loading-spinner"></div> Loading chart...
+                        </div>
+                    </div>
+
+                    <div class="admin-form">
+                        <h3>Analytics Settings</h3>
+                        <div class="form-group">
+                            <label>Google Analytics Tracking ID</label>
+                            <input type="text" class="form-control" id="gaTrackingId" placeholder="UA-XXXXXX-X">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Reports To</label>
+                            <input type="email" class="form-control" id="analyticsEmail"
+                                placeholder="email@example.com">
+                        </div>
+                        <button class="btn btn-primary" onclick="saveAnalyticsSettings()">
+                            <i class="fas fa-save"></i> Save Settings
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== PROJECTS SECTION ===== -->
+            <section id="projects" class="admin-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Project Management</h3>
+                        <button class="btn btn-primary" onclick="showProjectForm()">
+                            <i class="fas fa-plus"></i> Add Project
+                        </button>
+                    </div>
+
+                    <!-- Project Form (Hidden by Default) -->
+                    <div class="admin-form d-none" id="projectForm">
+                        <h3>Add/Edit Project</h3>
+                        <input type="hidden" id="projectId">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Project Name *</label>
+                                <input type="text" class="form-control" id="projectName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Client *</label>
+                                <select class="form-control" id="projectClient" required>
+                                    <!-- Clients loaded dynamically -->
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Service Type *</label>
+                                <select class="form-control" id="projectService" required>
+                                    <option value="">Select Service</option>
+                                    <option value="SEO">SEO</option>
+                                    <option value="SMM">Social Media Marketing</option>
+                                    <option value="PPC">PPC Advertising</option>
+                                    <option value="Web Design">Web Design</option>
+                                    <option value="Content">Content Marketing</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Status</label>
+                                <select class="form-control" id="projectStatus">
+                                    <option value="active">Active</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Start Date</label>
+                                <input type="date" class="form-control" id="projectStartDate">
+                            </div>
+                            <div class="form-group">
+                                <label>Due Date</label>
+                                <input type="date" class="form-control" id="projectDueDate">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Budget (₹)</label>
+                                <input type="number" class="form-control" id="projectBudget" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Priority</label>
+                                <select class="form-control" id="projectPriority">
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Assign to User</label>
+                                <select class="form-control" id="projectAssignee">
+                                    <option value="">Select User</option>
+                                    <!-- Users loaded dynamically -->
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea class="form-control" id="projectDescription" rows="4"></textarea>
+                        </div>
+                        <div class="d-flex gap-1">
+                            <button class="btn btn-success" onclick="saveProject()">
+                                <i class="fas fa-save"></i> Save Project
+                            </button>
+                            <button class="btn btn-secondary" onclick="hideProjectForm()">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                            <button class="btn btn-danger d-none" id="deleteProjectBtn" onclick="deleteProject()">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Projects Table -->
+                    <div class="table-responsive mt-3">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Project Name</th>
+                                    <th>Client</th>
+                                    <th>Service</th>
+                                    <th>Status</th>
+                                    <th>Budget</th>
+                                    <th>Due Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="projectsList">
+                                <!-- Projects loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== CLIENTS SECTION ===== -->
+            <section id="clients" class="admin-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Client Management</h3>
+                        <button class="btn btn-primary" onclick="showClientForm()">
+                            <i class="fas fa-plus"></i> Add Client
+                        </button>
+                    </div>
+
+                    <!-- Client Form -->
+                    <div class="admin-form d-none" id="clientForm">
+                        <h3>Add/Edit Client</h3>
+                        <input type="hidden" id="clientId">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Company Name *</label>
+                                <input type="text" class="form-control" id="clientCompany" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Contact Person *</label>
+                                <input type="text" class="form-control" id="clientContact" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email *</label>
+                                <input type="email" class="form-control" id="clientEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone *</label>
+                                <input type="tel" class="form-control" id="clientPhone" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Address</label>
+                            <textarea class="form-control" id="clientAddress" rows="3"></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Status</label>
+                                <select class="form-control" id="clientStatus">
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                    <option value="lead">Lead</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Client Since</label>
+                                <input type="date" class="form-control" id="clientSince">
+                            </div>
+                        </div>
+                        <div class="d-flex gap-1">
+                            <button class="btn btn-success" onclick="saveClient()">
+                                <i class="fas fa-save"></i> Save Client
+                            </button>
+                            <button class="btn btn-secondary" onclick="hideClientForm()">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                            <button class="btn btn-danger d-none" id="deleteClientBtn" onclick="deleteClient()">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Clients Table -->
+                    <div class="table-responsive mt-3">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Company</th>
+                                    <th>Contact</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Status</th>
+                                    <th>Projects</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="clientsList">
+                                <!-- Clients loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== PAYMENTS SECTION ===== -->
+            <section id="payments" class="admin-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Payment Management</h3>
+                        <button class="btn btn-primary" onclick="showPaymentForm()">
+                            <i class="fas fa-plus"></i> Create Invoice
+                        </button>
+                    </div>
+
+                    <!-- Payment Summary -->
+                    <div class="stats-grid mb-3">
+                        <div class="stat-card revenue">
+                            <div class="stat-header">
+                                <div>
+                                    <div class="stat-value" id="totalRevenueAmount">₹0</div>
+                                    <div class="stat-label">Total Revenue</div>
+                                </div>
+                                <div class="stat-icon">
+                                    <i class="fas fa-rupee-sign"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card leads">
+                            <div class="stat-header">
+                                <div>
+                                    <div class="stat-value" id="paidInvoices">0</div>
+                                    <div class="stat-label">Paid Invoices</div>
+                                </div>
+                                <div class="stat-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card projects">
+                            <div class="stat-header">
+                                <div>
+                                    <div class="stat-value" id="pendingInvoices">0</div>
+                                    <div class="stat-label">Pending Invoices</div>
+                                </div>
+                                <div class="stat-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card clients">
+                            <div class="stat-header">
+                                <div>
+                                    <div class="stat-value" id="overdueInvoices">0</div>
+                                    <div class="stat-label">Overdue Invoices</div>
+                                </div>
+                                <div class="stat-icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Form -->
+                    <div class="admin-form d-none" id="paymentForm">
+                        <h3>Create Invoice</h3>
+                        <input type="hidden" id="paymentId">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Client *</label>
+                                <select class="form-control" id="paymentClient" required>
+                                    <!-- Clients loaded dynamically -->
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Project (Optional)</label>
+                                <select class="form-control" id="paymentProject">
+                                    <option value="">Select Project</option>
+                                    <!-- Projects loaded dynamically -->
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Invoice Amount (₹) *</label>
+                                <input type="number" class="form-control" id="paymentAmount" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Due Date *</label>
+                                <input type="date" class="form-control" id="paymentDueDate" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Status</label>
+                                <select class="form-control" id="paymentStatus">
+                                    <option value="pending">Pending</option>
+                                    <option value="paid">Paid</option>
+                                    <option value="overdue">Overdue</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Payment Method</label>
+                                <select class="form-control" id="paymentMethod">
+                                    <option value="">Select Method</option>
+                                    <option value="bank_transfer">Bank Transfer</option>
+                                    <option value="credit_card">Credit Card</option>
+                                    <option value="paypal">PayPal</option>
+                                    <option value="upi">UPI</option>
+                                    <option value="cash">Cash</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea class="form-control" id="paymentDescription" rows="3"></textarea>
+                        </div>
+                        <div class="d-flex gap-1">
+                            <button class="btn btn-success" onclick="savePayment()">
+                                <i class="fas fa-save"></i> Save Invoice
+                            </button>
+                            <button class="btn btn-secondary" onclick="hidePaymentForm()">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Payments Table -->
+                    <div class="table-responsive mt-3">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Invoice #</th>
+                                    <th>Client</th>
+                                    <th>Amount</th>
+                                    <th>Due Date</th>
+                                    <th>Status</th>
+                                    <th>Payment Method</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paymentsList">
+                                <!-- Payments loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== CONTENT SECTION ===== -->
+            <section id="content" class="admin-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Content Management</h3>
+                        <div class="card-actions">
+                            <button class="btn btn-primary" onclick="showContentForm()">
+                                <i class="fas fa-plus"></i> New Content
+                            </button>
+                            <button class="btn btn-secondary" onclick="loadContent()">
+                                <i class="fas fa-sync"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Content Editor -->
+                    <div class="admin-form d-none" id="contentForm">
+                        <h3>Create/Edit Content</h3>
+                        <input type="hidden" id="contentId">
+                        <div class="form-group">
+                            <label>Title *</label>
+                            <input type="text" class="form-control" id="contentTitle" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Content Type *</label>
+                                <select class="form-control" id="contentType" required>
+                                    <option value="">Select Type</option>
+                                    <option value="blog">Blog Post</option>
+                                    <option value="page">Website Page</option>
+                                    <option value="news">News Article</option>
+                                    <option value="email">Email Campaign</option>
+                                    <option value="social">Social Media</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Status</label>
+                                <select class="form-control" id="contentStatus">
+                                    <option value="draft">Draft</option>
+                                    <option value="published">Published</option>
+                                    <option value="scheduled">Scheduled</option>
+                                    <option value="archived">Archived</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Content *</label>
+                            <div id="editor" style="min-height: 300px;"></div>
+                        </div>
+                        <div class="d-flex gap-1">
+                            <button class="btn btn-success" onclick="saveContent()">
+                                <i class="fas fa-save"></i> Save Content
+                            </button>
+                            <button class="btn btn-secondary" onclick="hideContentForm()">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Content List -->
+                    <div class="table-responsive mt-3">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                    <th>Author</th>
+                                    <th>Last Updated</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="contentList">
+                                <!-- Content loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== SETTINGS SECTION ===== -->
+            <section id="settings" class="admin-section">
+                <div class="admin-form">
+                    <h3>General Settings</h3>
+                    <div class="form-group">
+                        <label>Website Name</label>
+                        <input type="text" class="form-control" id="websiteName" value="TechbyHIT">
+                    </div>
+                    <div class="form-group">
+                        <label>Website URL</label>
+                        <input type="url" class="form-control" id="websiteUrl" value="https://techbyhit.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Admin Email</label>
+                        <input type="email" class="form-control" id="adminEmail" value="admin@techbyhit.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Timezone</label>
+                        <select class="form-control" id="timezone">
+                            <option value="Asia/Kolkata" selected>India (IST)</option>
+                            <option value="America/New_York">Eastern Time (ET)</option>
+                            <option value="Europe/London">London (GMT)</option>
+                            <option value="Asia/Dubai">Dubai (GST)</option>
+                            <option value="Australia/Sydney">Sydney (AEST)</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="saveSettings()">
+                        <i class="fas fa-save"></i> Save Settings
+                    </button>
+                </div>
+
+                <div class="admin-form mt-4">
+                    <h3>Email Settings</h3>
+                    <div class="form-group">
+                        <label>SMTP Host</label>
+                        <input type="text" class="form-control" id="smtpHost" value="smtp.gmail.com">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>SMTP Port</label>
+                            <input type="number" class="form-control" id="smtpPort" value="587">
+                        </div>
+                        <div class="form-group">
+                            <label>SMTP Security</label>
+                            <select class="form-control" id="smtpSecurity">
+                                <option value="tls">TLS</option>
+                                <option value="ssl">SSL</option>
+                                <option value="none">None</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="saveEmailSettings()">
+                        <i class="fas fa-save"></i> Save Email Settings
+                    </button>
+                </div>
+
+                <div class="admin-form mt-4">
+                    <h3>Security Settings</h3>
+                    <div class="form-group">
+                        <label>Two-Factor Authentication</label>
+                        <div class="d-flex align-center gap-2">
+                            <input type="checkbox" id="twoFactorAuth" class="form-control" style="width: auto;">
+                            <label for="twoFactorAuth" style="margin: 0;">Enable 2FA</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Session Timeout (minutes)</label>
+                        <input type="number" class="form-control" id="sessionTimeout" value="30" min="5">
+                    </div>
+                    <button class="btn btn-primary" onclick="saveSecuritySettings()">
+                        <i class="fas fa-save"></i> Save Security Settings
+                    </button>
+                </div>
+            </section>
+
+            <!-- ===== USERS SECTION ===== -->
+            <section id="users" class="admin-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>User Management</h3>
+                        <button class="btn btn-primary" onclick="showUserForm()">
+                            <i class="fas fa-plus"></i> Add User
+                        </button>
+                    </div>
+
+                    <!-- User Form -->
+                    <div class="admin-form d-none" id="userForm">
+                        <h3>Add/Edit User</h3>
+                        <input type="hidden" id="userId">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Full Name *</label>
+                                <input type="text" class="form-control" id="userNameInput" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email *</label>
+                                <input type="email" class="form-control" id="userEmail" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Role *</label>
+                                <select class="form-control" id="userRole" required>
+                                    <option value="">Select Role</option>
+                                    <option value="super_admin">Super Admin</option>
+                                    <option value="admin">Admin</option>
+                                    <option value="manager">Manager</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Status</label>
+                                <select class="form-control" id="userStatus">
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                    <option value="suspended">Suspended</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" class="form-control" id="userPassword"
+                                placeholder="Leave blank to keep current">
+                            <small class="text-muted">Minimum 8 characters</small>
+                        </div>
+                        <div class="d-flex gap-1">
+                            <button class="btn btn-success" onclick="saveUser()">
+                                <i class="fas fa-save"></i> Save User
+                            </button>
+                            <button class="btn btn-secondary" onclick="hideUserForm()">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Users Table -->
+                    <div class="table-responsive mt-3">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Last Login</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersList">
+                                <!-- Users loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== MESSAGES SECTION ===== -->
+            <section id="messages" class="admin-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Messages</h3>
+                        <div class="card-actions">
+                            <span class="status-badge status-pending" id="unreadCount">0 Unread</span>
+                        </div>
+                    </div>
+
+                    <div class="form-row mb-3">
+                        <div class="form-group">
+                            <label>Filter by Status</label>
+                            <select class="form-control" id="messageFilter" onchange="loadMessages()">
+                                <option value="all">All Messages</option>
+                                <option value="unread">Unread</option>
+                                <option value="read">Read</option>
+                                <option value="replied">Replied</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>From</th>
+                                    <th>Subject</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="messagesList">
+                                <!-- Messages loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== CALENDAR SECTION ===== -->
+            <section id="calendar" class="admin-section">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Calendar</h3>
+                        <button class="btn btn-primary" onclick="showEventForm()">
+                            <i class="fas fa-plus"></i> Add Event
+                        </button>
+                    </div>
+
+                    <!-- Calendar Navigation -->
+                    <div class="d-flex justify-between align-center mb-3">
+                        <button class="btn btn-icon" onclick="prevMonth()">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <h3 id="currentMonth">Month Year</h3>
+                        <button class="btn btn-icon" onclick="nextMonth()">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Calendar Grid -->
+                    <div id="calendarGrid" class="calendar-grid"
+                        style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px;">
+                        <!-- Calendar will be generated here -->
+                    </div>
+
+                    <!-- Upcoming Events -->
+                    <div class="admin-form mt-4">
+                        <h3>Upcoming Events</h3>
+                        <div id="upcomingEvents">
+                            <!-- Events loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Viewing Messages -->
+    <div class="modal-overlay d-none" id="messageModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>View Message</h3>
+                <button class="modal-close" onclick="closeMessageModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>From:</label>
+                    <p id="modalFrom" class="form-control" style="background: #F8F9FA;">Loading...</p>
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <p id="modalEmail" class="form-control" style="background: #F8F9FA;">Loading...</p>
+                </div>
+                <div class="form-group">
+                    <label>Subject:</label>
+                    <p id="modalSubject" class="form-control" style="background: #F8F9FA;">Loading...</p>
+                </div>
+                <div class="form-group">
+                    <label>Message:</label>
+                    <div id="modalMessage" class="form-control"
+                        style="min-height: 150px; background: #F8F9FA; white-space: pre-wrap;">Loading...</div>
+                </div>
+                <div class="form-group">
+                    <label>Reply:</label>
+                    <textarea class="form-control" id="replyMessage" rows="4"
+                        placeholder="Type your reply here..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeMessageModal()">Close</button>
+                <button class="btn btn-primary" onclick="sendReply()">Send Reply</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div class="modal-overlay d-none" id="feedbackModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Submit Feedback</h3>
+                <button class="modal-close" onclick="closeFeedbackModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Help us improve the Admin Portal. Report a bug or suggest a feature.</p>
+                <div class="form-group">
+                    <label>Type</label>
+                    <select class="form-control" id="feedbackType">
+                        <option value="bug">Report Bug</option>
+                        <option value="feature">Feature Request</option>
+                        <option value="improvement">Improvement</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea class="form-control" id="feedbackDescription" rows="4"
+                        placeholder="Describe your issue or suggestion..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeFeedbackModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="submitFeedback()">Submit Feedback</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

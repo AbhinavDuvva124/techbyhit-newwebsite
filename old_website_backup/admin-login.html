@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - TechbyHIT Digital Marketing Agency</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="icon" type="image/x-icon" href="IMG_6817.PNG">
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-login-container">
+        <div class="admin-login-box">
+            <!-- Login Form -->
+            <div class="login-form-section active" id="loginForm">
+                <div class="login-header">
+                    <div class="admin-logo">
+                        <span class="logo-text">Techby<span class="logo-highlight">HIT</span></span>
+                        <span class="logo-tagline">Portal Access</span>
+                    </div>
+
+                    <!-- Login Tabs -->
+                    <div class="login-tabs">
+                        <button class="login-tab active" data-type="admin"
+                            onclick="switchLoginType('admin')">Admin</button>
+                        <button class="login-tab" data-type="user" onclick="switchLoginType('user')">User</button>
+                    </div>
+
+                    <h2 id="loginTitle">Admin Login</h2>
+                    <p id="loginSubtitle">Access the website management dashboard</p>
+                </div>
+
+                <form id="adminLoginForm">
+                    <div class="form-group">
+                        <label for="username">
+                            <i class="fas fa-user"></i> Username
+                        </label>
+                        <input type="text" id="username" name="username" placeholder="Enter admin username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <div class="password-input">
+                            <input type="password" id="password" name="password" placeholder="Enter your password"
+                                required>
+                            <button type="button" class="toggle-password" id="togglePassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="remember">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="btn-login">
+                        <i class="fas fa-sign-in-alt"></i> Login to Dashboard
+                    </button>
+                </form>
+
+                <div class="login-footer">
+                    <p>Default Credentials:</p>
+                    <p><strong>Username:</strong> admin | <strong>Password:</strong> TechbyHIT@2024</p>
+                    <p class="security-note">
+                        <i class="fas fa-shield-alt"></i>
+                        Change default password after first login
+                    </p>
+                </div>
+            </div>
+
+            <!-- Password Recovery Form (Hidden by default) -->
+            <div class="recovery-form-section" id="recoveryForm">
+                <div class="recovery-header">
+                    <button class="back-to-login" id="backToLogin">
+                        <i class="fas fa-arrow-left"></i> Back to Login
+                    </button>
+                    <h2>Reset Password</h2>
+                    <p>Enter your email to receive reset instructions</p>
+                </div>
+
+                <form id="passwordRecoveryForm">
+                    <div class="form-group">
+                        <label for="recoveryEmail">
+                            <i class="fas fa-envelope"></i> Email Address
+                        </label>
+                        <input type="email" id="recoveryEmail" name="email" placeholder="admin@techbyhit.com" required>
+                    </div>
+
+                    <button type="submit" class="btn-recovery">
+                        <i class="fas fa-paper-plane"></i> Send Reset Link
+                    </button>
+                </form>
+
+                <div class="recovery-footer">
+                    <p>Reset link will be sent to your registered email</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-login-info">
+            <h3><i class="fas fa-info-circle"></i> Admin Panel Features</h3>
+            <ul>
+                <li><i class="fas fa-check"></i> Content Management System</li>
+                <li><i class="fas fa-check"></i> Portfolio & Case Study Management</li>
+                <li><i class="fas fa-check"></i> Client & Lead Management</li>
+                <li><i class="fas fa-check"></i> Service Package Configuration</li>
+                <li><i class="fas fa-check"></i> Analytics & Reporting</li>
+                <li><i class="fas fa-check"></i> Payment Gateway Settings</li>
+                <li><i class="fas fa-check"></i> User Role Management</li>
+                <li><i class="fas fa-check"></i> SEO & Meta Tag Management</li>
+            </ul>
+            <div class="security-info">
+                <h4><i class="fas fa-shield-alt"></i> Security Information</h4>
+                <p>• Last login: Not available</p>
+                <p>• System status: Operational</p>
+                <p>• Version: 2.4.1</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+
+</html>
